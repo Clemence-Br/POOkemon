@@ -6,6 +6,11 @@ out/
 modules.xml
 *.ipr
 
+### VS Code ###
+.vscode/
+.bin/
+.lib/
+
 ### Java ###
 *.class
 *.log
