@@ -1,0 +1,113 @@
+@startuml Projet_Pokemon
+left to right direction
+
+package creature
+{
+    class Pokemon
+    {
+        - m_vie : Integer
+        - m_attaque : Integer
+        - m_nom : String
+        - {static} m_nomPossible : String[100]
+
+        - "Create" Pokemon(vie: int, attaque: int, nom: String, type: Type)
+        + {static} createRandomPokemon(): Pokemon
+        + getVie(): int
+        + getAttaque(): int
+        + getType(): Type
+        + prendreDmg(dmg: int)
+        + attaque(other: Pokemon)
+    }
+
+    enum Type
+    {
+        TERRE
+        EAU
+        FEU
+        AIR
+        + {static} affinite(monPoke: Pokemon, other: Pokemon): int
+    }
+}
+
+package carte
+{
+    class Deck
+    {
+        + "Create" Deck()
+        + estVide(): boolean
+    }
+
+    class Main
+    {
+        + "Create" Main()
+        + estPleine(): boolean
+    }
+}
+
+package player
+{
+    class Joueur
+    {
+        + "Create" Joueur()
+        + pioche(): Pokemon
+        + posePokemon(poke: Pokemon)
+        + attaque(monPoke: Pokemon, other: Pokemon)
+        + estMort(): boolean
+    }
+
+    class Bot
+    {
+        + "Create" Bot()
+        + pioche(): Pokemon
+        + posePokemon(poke: Pokemon)
+        + attaque(monPoke: Pokemon, other: Pokemon)
+    }
+}
+
+package deroulement
+{
+    class Partie
+    {
+        - m_joueurs: Joueur[2]
+        - m_joueurAct: Integer
+        - m_tour: Integer
+
+        + "Create" Partie()
+        + aQuiLeTour(): int
+        + nextTurn()
+    }
+
+    class Terrain
+    {
+        - m_PokeAct: Pokemon[6]
+
+        + "Create" Terrain()
+        + caseLibre(joueur: Joueur): bollean
+    }
+}
+
+package visuel
+{
+    class Affichage
+    {
+
+    }
+}
+
+Type ..> Pokemon : uses \t\t
+Pokemon "*" *---> "1\n-m_type" Type : est de type\t\t >
+
+Deck "*" o---> "*\n-m_deck" Pokemon : a en reserve\t\t >
+Main "*" o---> "*\n-m_main" Pokemon : a en main\t\t >
+
+Joueur ..> Pokemon : uses \t\t
+Joueur "*" *---> "1\n-m_deck" Deck : possede\t\t >
+Joueur "*" *---> "1\n-m_main" Main : possede\t\t >
+
+Bot ..> Pokemon : uses \t\t
+Bot -up-|> Joueur
+
+Terrain ..> Joueur : uses \t\t
+Partie "*" *---> "1\n-m_terrain" Terrain : prend place\t\t >
+
+@enduml
