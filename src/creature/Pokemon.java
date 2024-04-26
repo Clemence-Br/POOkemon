@@ -84,10 +84,10 @@ public class Pokemon {
     }
 
     public void attaque(Pokemon other){
-        if(affinite(this,other) == 0){      // 0 = resistance
+        if(Type.affinite(this,other) == 0){      // 0 = resistance
             other.takeDmg(m_attaque - 10);
         }
-        else if(affinite(this,other) == 1){ // 1 = neutre
+        else if(Type.affinite(this,other) == 1){ // 1 = neutre
             other.takeDmg(m_attaque);
         }
         else{                               // 2 = faiblesse
