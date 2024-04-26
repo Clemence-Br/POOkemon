@@ -26,32 +26,40 @@ public class Pokemon {
             "Feuillomagnétique", "Glacechoc", "Pyrosubsonique", "Électromagma", "Planteaile",
             "Hydrofurie", "Rocarafale", "Voltistalactite", "Aqualumière", "Feuillorage"};
 
-    private Pokemon(int vie, int attaque, String nom, Type type){
+    public Pokemon(int vie, int attaque, String nom, Type type){ // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
         m_vie = vie;
         m_attaque = attaque;
         m_nom = nom;
         m_type = type;
     }
 
+    public Pokemon(Pokemon otherPok)
+    {
+        m_vie = otherPok.m_vie;
+        m_attaque = otherPok.m_attaque;
+        m_nom = otherPok.m_nom;
+        m_type = otherPok.m_type;
+    }
+
     public static Pokemon createRandomPokemon(){
         Random r = new Random();
-        int vie = 100 + r.nextInt(101);
-        while(vie % 10 != 0){
+        int vie = 0;
+        do {
             vie = 100 + r.nextInt(101);
         }
+        while(vie % 10 != 0);
 
-        int attaque = 100 + r.nextInt(101);
-        while(attaque % 10 != 0){
-            attaque = 10 + r.nextInt(41);
+        int attaque = 0;
+        do {
+            attaque = 10 + r.nextInt(31);
         }
+        while(attaque % 10 != 0);
 
-        int nbAleatoire = r.nextInt(101);
-        String nom = m_nomPossible[nbAleatoire];
+        String nom = m_nomPossible[r.nextInt(101)];
 
         Type type = Type.values()[new Random().nextInt(Type.values().length)];
 
-        Pokemon pokemon = new Pokemon(vie,attaque,nom,type);
-        return pokemon;
+        return new Pokemon(vie,attaque,nom,type);
     }
 
     public int getVie() {
@@ -84,13 +92,17 @@ public class Pokemon {
     }
 
     public void attaque(Pokemon other){
-        if(Type.affinite(this,other) == 0){      // 0 = resistance
+        // 0 = resistance
+        if(Type.affinite(this,other) == 0){
             other.takeDmg(m_attaque - 10);
         }
-        else if(Type.affinite(this,other) == 1){ // 1 = neutre
+
+        // 1 = neutre
+        else if(Type.affinite(this,other) == 1){
             other.takeDmg(m_attaque);
         }
-        else{                               // 2 = faiblesse
+        // 2 = faiblesse
+        else if(Type.affinite(this,other) == 2){
             other.takeDmg(m_attaque + 10);
         }
     }
