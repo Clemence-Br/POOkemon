@@ -1,5 +1,7 @@
 package carte;
 
+import java.util.ArrayList;
+
 import creature.Pokemon;
 
 public class Main {

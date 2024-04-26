@@ -1,5 +1,7 @@
 package carte;
 
+import java.util.ArrayList;
+
 import creature.Pokemon;
 
 public class Deck {
@@ -26,7 +28,7 @@ public class Deck {
 
     // Renvoi et enlève la première carte du deck
     public Pokemon getFirstCarte(){
-        Pokemon carte =  new Pokemon(m_deck.size()-1);
+        Pokemon carte =  new Pokemon(m_deck.get(m_deck.size()-1));
         m_deck.remove(m_deck.size()-1);
         return carte;
     }
