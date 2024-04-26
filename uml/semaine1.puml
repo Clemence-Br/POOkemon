@@ -10,12 +10,12 @@ package creature
         - m_nom : String
         - {static} m_nomPossible : String[100]
 
-        - "Create" Pokemon(vie: int, attaque: int, nom: String, type: Type)
+        - "Create" Pokemon(vie: Integer, attaque: Integer, nom: String, type: Type)
         + {static} createRandomPokemon(): Pokemon
-        + getVie(): int
-        + getAttaque(): int
+        + getVie(): Integer
+        + getAttaque(): Integer
         + getType(): Type
-        + takeDmg(dmg: int)
+        + takeDmg(dmg: Integer)
         + attaque(other: Pokemon)
         + estMort()
     }
@@ -26,7 +26,7 @@ package creature
         EAU
         FEU
         AIR
-        + {static} affinite(attPoke: Pokemon, defPoke: Pokemon): int
+        + {static} affinite(attPoke: Pokemon, defPoke: Pokemon): Integer
     }
 }
 
@@ -34,14 +34,15 @@ package carte
 {
     class Deck
     {
-        + "Create" Deck()
+        + "Create" Deck(numJoueur Integer)
         + estVide(): boolean
+        + getFirstCarte(): Pokemon
     }
 
     class Main
     {
-        + "Create" Main()
-        + estPleine(): boolean
+        + "Create" Main(cartes Pokemon[5])
+        + getNbCartesMain(): Integer
     }
 }
 
@@ -74,7 +75,7 @@ package deroulement
         - m_tour: Integer
 
         + "Create" Partie()
-        + aQuiLeTour(): int
+        + aQuiLeTour(): Integer
         + nextTurn()
     }
 
