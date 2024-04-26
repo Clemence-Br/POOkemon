@@ -15,8 +15,9 @@ package creature
         + getVie(): int
         + getAttaque(): int
         + getType(): Type
-        + prendreDmg(dmg: int)
+        + takeDmg(dmg: int)
         + attaque(other: Pokemon)
+        + estMort()
     }
 
     enum Type
@@ -82,7 +83,7 @@ package deroulement
         - m_PokeAct: Pokemon[6]
 
         + "Create" Terrain()
-        + caseLibre(joueur: Joueur): bollean
+        + caseLibre(joueur: Joueur): boolean
     }
 }
 
@@ -95,7 +96,7 @@ package visuel
 }
 
 Type ..> Pokemon : uses \t\t
-Pokemon "*" *---> "1\n-m_type" Type : est de type\t\t >
+Pokemon "*" *---> "1\n~m_type" Type : est de type\t\t >
 
 Deck "*" o---> "*\n-m_deck" Pokemon : a en reserve\t\t >
 Main "*" o---> "*\n-m_main" Pokemon : a en main\t\t >
