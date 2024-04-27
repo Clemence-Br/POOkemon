@@ -6,7 +6,9 @@ public class Pokemon {
     private int m_attaque;
     private String m_nom;
     Type m_type;
-    private static String[] m_nomPossible = {"Flamouss", "Voltiflame", "Aquavolt", "Feuillume", "Glaciala",
+
+    // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
+    public static String[] m_nomPossible = {"Flamouss", "Voltiflame", "Aquavolt", "Feuillume", "Glaciala",
             "Terralame", "Pyrosang", "Elecfang", "Rochebrise", "Plantesprit",
             "Pyromagma", "Hydrosaure", "Végéclair", "Psykron", "Rocamax",
             "Nuagel", "Fulguris", "Florarcanin", "Géodraco", "Phytocroc",
@@ -55,7 +57,7 @@ public class Pokemon {
         }
         while(attaque % 10 != 0);
 
-        String nom = m_nomPossible[r.nextInt(101)];
+        String nom = m_nomPossible[r.nextInt(96)];
 
         Type type = Type.values()[new Random().nextInt(Type.values().length)];
 
