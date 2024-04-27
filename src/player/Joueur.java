@@ -5,8 +5,8 @@ import carte.Main;
 import creature.Pokemon;
 
 public class Joueur {
-    private Deck m_deck;
-    private Main m_main;
+    protected Deck m_deck;
+    protected Main m_main;
 
     public Joueur(int numJoueur){
         m_deck = new Deck(numJoueur);
@@ -18,7 +18,7 @@ public class Joueur {
         m_main = new Main(firstCards);
     }
 
-    public void pioche(){ // jsp si on renvoi les pokemon quand on pioche ou juste ajoute à la main?
+    public void pioche(){
         int nbCartesAPiocher = 5 - m_main.getNbCartesMain();
         for(int i = 0; i < nbCartesAPiocher; i++){
             m_main.addCarte(m_deck.getFirstCarte());

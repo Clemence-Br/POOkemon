@@ -4,8 +4,6 @@ import carte.Deck;
 import carte.Main;
 
 public class Bot extends Joueur {
-    private Deck m_deck;
-    private Main m_main;
 
     public Bot(int numJoueur){
         super(numJoueur);

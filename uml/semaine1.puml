@@ -71,10 +71,8 @@ package player
     class Bot
     {
         + "Create" Bot()
-        + pioche()
         + posePokemon()
         + attaque(adversaire Terrain)
-        + gameOver(): boolean
     }
 }
 
@@ -113,6 +111,7 @@ Pokemon "*" *---> "1\n~m_type" Type : est de type\t\t >
 
 Deck "*" o---> "*\n-m_deck" Pokemon : a en reserve\t\t >
 Main "*" o---> "*\n-m_main" Pokemon : a en main\t\t >
+Defausse "*" o---> "*\n-m_defausse" Pokemon : a en defausse\t\t >
 
 Joueur ..> Pokemon : uses \t\t
 Joueur "*" *---> "1\n-m_deck" Deck : possede\t\t >
@@ -123,6 +122,6 @@ Bot -up-|> Joueur
 
 Terrain ..> Joueur : uses \t\t
 Partie "*" *---> "1\n-m_terrain" Terrain : prend place\t\t >
-Defausse ..> Pokemon : uses \t\t
+
 
 @enduml
