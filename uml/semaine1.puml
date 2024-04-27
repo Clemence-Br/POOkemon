@@ -34,15 +34,18 @@ package carte
 {
     class Deck
     {
-        + "Create" Deck(numJoueur Integer)
+        + "Create" Deck(numJoueur: Integer)
         + estVide(): boolean
         + getFirstCarte(): Pokemon
     }
 
     class Main
     {
-        + "Create" Main(cartes Pokemon[5])
+        + "Create" Main(cartes: Pokemon[5])
+        + getMain(): ArrayList<Pokemon>
         + getNbCartesMain(): Integer
+        + addCarte(pokemon: Pokemon)
+        + estVide()
     }
 }
 
@@ -51,18 +54,19 @@ package player
     class Joueur
     {
         + "Create" Joueur()
-        + pioche(): Pokemon
+        + pioche()
         + posePokemon(poke: Pokemon)
         + attaque(monPoke: Pokemon, other: Pokemon)
-        + estMort(): boolean
+        + gameOver(): boolean
     }
 
     class Bot
     {
         + "Create" Bot()
-        + pioche(): Pokemon
-        + posePokemon(poke: Pokemon)
-        + attaque(monPoke: Pokemon, other: Pokemon)
+        + pioche()
+        + posePokemon()
+        + attaque(adversaire Terrain)
+        + gameOver(): boolean
     }
 }
 
@@ -85,6 +89,14 @@ package deroulement
 
         + "Create" Terrain()
         + caseLibre(joueur: Joueur): boolean
+    }
+
+    class Defausse
+    {
+        - m_defausse : ArrayList<Pokemon>
+
+        + "Create" Defausse()
+        + ajoutCarte(Pokemon poke)
     }
 }
 
@@ -111,5 +123,6 @@ Bot -up-|> Joueur
 
 Terrain ..> Joueur : uses \t\t
 Partie "*" *---> "1\n-m_terrain" Terrain : prend place\t\t >
+Defausse ..> Pokemon : uses \t\t
 
 @enduml
