@@ -47,6 +47,14 @@ package carte
         + addCarte(pokemon: Pokemon)
         + estVide()
     }
+
+    class Defausse
+    {
+        - m_defausse : ArrayList<Pokemon>
+
+        + "Create" Defausse()
+        + ajoutCarte(Pokemon poke)
+    }
 }
 
 package player
@@ -89,14 +97,6 @@ package deroulement
 
         + "Create" Terrain()
         + caseLibre(joueur: Joueur): boolean
-    }
-
-    class Defausse
-    {
-        - m_defausse : ArrayList<Pokemon>
-
-        + "Create" Defausse()
-        + ajoutCarte(Pokemon poke)
     }
 }
 
