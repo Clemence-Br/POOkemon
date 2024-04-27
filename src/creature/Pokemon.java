@@ -93,21 +93,34 @@ public class Pokemon {
 
     public void attaque(Pokemon other){
         // 0 = resistance
-        if(Type.affinite(this,other) == 0){
+        if(Type.affinite(m_type,other.m_type) == 0){
             other.takeDmg(m_attaque - 10);
         }
 
         // 1 = neutre
-        else if(Type.affinite(this,other) == 1){
+        else if(Type.affinite(m_type,other.m_type) == 1){
             other.takeDmg(m_attaque);
         }
         // 2 = faiblesse
-        else if(Type.affinite(this,other) == 2){
+        else if(Type.affinite(m_type,other.m_type) == 2){
             other.takeDmg(m_attaque + 10);
         }
     }
 
     public boolean estMort(){
         return m_vie == 0 ? true : false;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if(other == null || other.getClass() != getClass())
+        {
+            return false;
+        }
+        else
+        {
+            Pokemon conversion = (Pokemon) other;
+            return (m_vie == conversion.m_vie) && (m_attaque == conversion.m_attaque) && (m_nom.equals(conversion.m_nom)) && (m_type.equals(conversion.m_type));
+        }
     }
 }

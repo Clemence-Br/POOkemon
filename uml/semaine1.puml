@@ -26,7 +26,7 @@ package creature
         EAU
         FEU
         AIR
-        + {static} affinite(attPoke: Pokemon, defPoke: Pokemon): Integer
+        + {static} affinite(attType: Type, defType: Type): Integer
     }
 }
 
@@ -106,7 +106,7 @@ package visuel
     }
 }
 
-Type ..> Pokemon : uses \t\t
+Type ..> Type : uses \t\t
 Pokemon "*" *---> "1\n~m_type" Type : est de type\t\t >
 
 Deck "*" o---> "*\n-m_deck" Pokemon : a en reserve\t\t >

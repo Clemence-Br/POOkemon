@@ -10,24 +10,24 @@ public enum Type {
     // - 0 : Resistance
     // - 1 : Neutre
     // - 2 : Faiblesse
-    public static int affinite(Pokemon attPoke, Pokemon defPoke)
+    public static int affinite(Type attType, Type defType)
     {
-        switch (attPoke.m_type) {
+        switch (attType) {
             case TERRE:
-                if(defPoke.m_type == EAU) return 2;
-                else if(defPoke.m_type == AIR) return 0;
+                if(defType == EAU) return 2;
+                else if(defType == AIR) return 0;
                 else return 1;
             case EAU:
-                if(defPoke.m_type == FEU) return 2;
-                else if(defPoke.m_type == Type.TERRE) return 0;
+                if(defType == FEU) return 2;
+                else if(defType == Type.TERRE) return 0;
                 else return 1;
             case FEU:
-                if(defPoke.m_type == AIR) return 2;
-                else if(defPoke.m_type == EAU) return 0;
+                if(defType == AIR) return 2;
+                else if(defType == EAU) return 0;
                 else return 1;
             case AIR:
-                if(defPoke.m_type == TERRE) return 2;
-                else if(defPoke.m_type == FEU) return 0;
+                if(defType == TERRE) return 2;
+                else if(defType == FEU) return 0;
                 else return 1;
             default:
                 return -1; // Cas impossible
