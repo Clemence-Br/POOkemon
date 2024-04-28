@@ -77,6 +77,14 @@ package player
 
 package deroulement
 {
+    class Terrain
+    {
+        - m_PokeAct: Pokemon[3]
+
+        + "Create" Terrain()
+        + caseLibre(joueur: Joueur): boolean
+    }
+
     class Partie
     {
         - m_joueurs: Joueur[2]
@@ -86,14 +94,6 @@ package deroulement
         + "Create" Partie()
         + aQuiLeTour(): Integer
         + nextTurn()
-    }
-
-    class Terrain
-    {
-        - m_PokeAct: Pokemon[6]
-
-        + "Create" Terrain()
-        + caseLibre(joueur: Joueur): boolean
     }
 }
 
@@ -113,14 +113,13 @@ Main "*" o---> "*\n-m_main" Pokemon : a en main\t\t >
 Defausse "*" o---> "*\n-m_defausse" Pokemon : a en defausse\t\t >
 
 Joueur ..> Pokemon : uses \t\t
-Joueur "*" *---> "1\n-m_deck" Deck : possede\t\t >
-Joueur "*" *---> "1\n-m_main" Main : possede\t\t >
+Joueur "*" *---> "1\n #m_deck" Deck : possede\t\t >
+Joueur "*" *---> "1\n #m_main" Main : possede\t\t >
+Joueur "*" *---> "1\n #m_defausse" Defausse : possede\t\t >
+Joueur "*" *---> "1\n #m_terrain" Terrain : possede\t\t >
 
 Bot ..> Pokemon : uses \t\t
 Bot -up-|> Joueur
-
-Terrain ..> Joueur : uses \t\t
-Partie "*" *---> "1\n-m_terrain" Terrain : prend place\t\t >
 
 
 @enduml

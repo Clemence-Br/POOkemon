@@ -1,12 +1,16 @@
 package player;
 
 import carte.Deck;
+import carte.Defausse;
 import carte.Main;
 import creature.Pokemon;
+import deroulement.Terrain;
 
 public class Joueur {
     protected Deck m_deck;
     protected Main m_main;
+    protected Terrain m_terrain;
+    protected Defausse m_defausse;
 
     public Joueur(int numJoueur){
         m_deck = new Deck(numJoueur);
