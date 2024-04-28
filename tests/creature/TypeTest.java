@@ -1,11 +1,37 @@
 package creature;
 
 import org.junit.jupiter.api.Test;
+
+import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
 public class TypeTest {
     
+    @Test
+    public void test_typeAffinite_when_AttTypeNull()
+    {
+        assertThrows(NullPointerException.class, () -> {
+            Type.affinite(null, Type.TERRE);
+        });
+    }
+
+    @Test
+    public void test_typeAffinite_when_DefTypeNull()
+    {
+        assertThrows(NullPointerException.class, () -> {
+            Type.affinite(Type.TERRE, null);
+        });
+    }
+
+    @Test
+    public void test_typeAffinite_when_AttTypeAndDefTypeNull()
+    {
+        assertThrows(NullPointerException.class, () -> {
+            Type.affinite(null, null);
+        });
+    }
+
     @Test
     public void test_typeAffinite_when_AttTEREE__and__DefTERRE()
     {

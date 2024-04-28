@@ -12,6 +12,10 @@ public enum Type {
     // - 2 : Faiblesse
     public static int affinite(Type attType, Type defType)
     {
+        if(attType == null || defType == null)
+        {
+            throw new NullPointerException("attType et defType doivent être non null");
+        }
         switch (attType) {
             case TERRE:
                 if(defType == EAU) return 2;

@@ -1,6 +1,8 @@
 package creature;
 
 import org.junit.jupiter.api.Test;
+
+import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Arrays;
@@ -14,6 +16,14 @@ public class PokemonTest {
         Pokemon pok1 = new Pokemon(120, 100, "Salamèche", Type.FEU);
         Pokemon pok2 = new Pokemon(pok1);
         assertEquals(true, pok1.equals(pok2));
+    }
+
+    @Test
+    public void test_pokemonCopie_when_Null()
+    {
+        assertThrows(NullPointerException.class, () -> {
+            new Pokemon(null);
+        });
     }
 
     // Test createRandomPokemon
@@ -151,6 +161,15 @@ public class PokemonTest {
         assertEquals(10, pok2.getVie());
     }
 
+    @Test
+    public void test_pokemonAttaque_when_Null()
+    {
+        Pokemon pok1 = new Pokemon(120, 100, "Salaméche", Type.FEU);
+        assertThrows(NullPointerException.class, () -> {
+            pok1.attaque(null);
+        });
+    }
+
 
     // Test estMort
     @Test
@@ -172,10 +191,25 @@ public class PokemonTest {
 
     // Test equals
     @Test
-    public void test_pokemonEquals()
+    public void test_pokemonEquals_when_Equals()
     {
         Pokemon pok1 = new Pokemon(120, 100, "Salamèche", Type.FEU);
         Pokemon pok2 = new Pokemon(120, 100, "Salamèche", Type.FEU);
         assertEquals(true, pok1.equals(pok2));
+    }
+
+    @Test
+    public void test_pokemonEquals_when_NotEquals()
+    {
+        Pokemon pok1 = new Pokemon(120, 100, "Salamèche", Type.FEU);
+        Pokemon pok2 = new Pokemon(120, 100, "Salamèche", Type.EAU);
+        assertEquals(false, pok1.equals(pok2));
+    }
+
+    @Test
+    public void test_pokemonEquals_when_Null()
+    {
+        Pokemon pok1 = new Pokemon(120, 100, "Salamèche", Type.FEU);
+        assertEquals(false, pok1.equals(null));
     }
 }

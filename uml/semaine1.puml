@@ -35,6 +35,7 @@ package carte
     class Deck
     {
         + "Create" Deck(numJoueur: Integer)
+        + getNbCartesDeck(): Integer
         + estVide(): boolean
         + getFirstCarte(): Pokemon
     }
@@ -50,8 +51,6 @@ package carte
 
     class Defausse
     {
-        - m_defausse : ArrayList<Pokemon>
-
         + "Create" Defausse()
         + ajoutCarte(Pokemon poke)
     }

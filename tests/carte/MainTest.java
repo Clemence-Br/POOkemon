@@ -16,7 +16,7 @@ public class MainTest {
     public void test_mainConstructeur_when_paramNul()
     {
         assertThrows(NullPointerException.class, () -> {
-            Main main = new Main(null);
+            new Main(null);
         });
     }
 
@@ -25,11 +25,11 @@ public class MainTest {
     {
         Pokemon[] cartes = new Pokemon[] {Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon()};
         assertThrows(IllegalArgumentException.class, () -> {
-            Main main = new Main(cartes);
+            new Main(cartes);
         });
     }
 
-    // Test getNbCartesMain
+    // Test getMain
     @Test
     public void test_mainGetMain()
     {
