@@ -1,0 +1,118 @@
+package carte;
+
+import org.junit.jupiter.api.Test;
+
+import creature.*;
+
+import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.Arrays;
+
+public class MainTest {
+
+    // Test constructeur
+    @Test
+    public void test_mainConstructeur_when_paramNul()
+    {
+        assertThrows(NullPointerException.class, () -> {
+            Main main = new Main(null);
+        });
+    }
+
+    @Test
+    public void test_mainConstructeur_when_cartesBadLength()
+    {
+        Pokemon[] cartes = new Pokemon[] {Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon()};
+        assertThrows(IllegalArgumentException.class, () -> {
+            Main main = new Main(cartes);
+        });
+    }
+
+    // Test getNbCartesMain
+    @Test
+    public void test_mainGetMain()
+    {
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Main main = new Main(cartes);
+        assertEquals(true, Arrays.equals(main.getMain().toArray(), cartes));
+    }
+
+    // Test getNbCartesMain
+    @Test
+    public void test_mainGetNbCartesMain()
+    {
+        Pokemon[] cartes = new Pokemon[] {Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon()};
+        Main main = new Main(cartes);
+        assertEquals(5, main.getNbCartesMain());
+    }
+
+    // Test retirerCarte
+    @Test
+    public void test_mainRetirerCarte()
+    {
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Main main = new Main(cartes);
+        assertEquals(true, main.retirerCarte(new Pokemon(120, 100, "Carapuce", Type.EAU)).equals(new Pokemon(120, 100, "Carapuce", Type.EAU)));
+    }
+
+    @Test
+    public void test_mainRetirerCarte_when_pokemonPasDansMain()
+    {
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Main main = new Main(cartes);
+        assertEquals(null, main.retirerCarte(new Pokemon(120, 100, "Roucool", Type.AIR)));
+    }
+
+    @Test
+    public void test_mainRetirerCarte_when_pokemonNull()
+    {
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Main main = new Main(cartes);
+        assertThrows(NullPointerException.class, () -> {
+            main.retirerCarte(null);
+        });
+    }
+
+    // Test getNbCartesMain
+    @Test
+    public void test_mainAddCarte()
+    {
+        Pokemon[] cartes = new Pokemon[] {Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon()};
+        Main main = new Main(cartes);
+        main.addCarte(new Pokemon(120, 100, "Salamèche", Type.FEU));
+        assertEquals(6, main.getNbCartesMain());
+        assertEquals(true, main.retirerCarte(new Pokemon(120, 100, "Salamèche", Type.FEU)).equals(new Pokemon(120, 100, "Salamèche", Type.FEU)));
+    }
+
+    @Test
+    public void test_mainAddCarte_when_pokemonNull()
+    {
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Main main = new Main(cartes);
+        assertThrows(NullPointerException.class, () -> {
+            main.addCarte(null);
+        });
+    }
+
+    // Test estVide
+    @Test
+    public void test_mainEstVide_when_pasVide()
+    {
+        Pokemon[] cartes = new Pokemon[] {Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon()};
+        Main main = new Main(cartes);
+        assertEquals(false, main.estVide());
+    }
+
+    @Test
+    public void test_mainEstVide_when_vide()
+    {
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU)};
+        Main main = new Main(cartes);
+        for(int i = 0; i < 5; i++)
+        {
+            main.retirerCarte(new Pokemon(120, 100, "Salamèche", Type.FEU));
+        }
+        assertEquals(true, main.estVide());
+    }
+}

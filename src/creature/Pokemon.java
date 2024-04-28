@@ -57,7 +57,7 @@ public class Pokemon {
         }
         while(attaque % 10 != 0);
 
-        String nom = m_nomPossible[r.nextInt(96)];
+        String nom = m_nomPossible[r.nextInt(m_nomPossible.length)];
 
         Type type = Type.values()[new Random().nextInt(Type.values().length)];
 
