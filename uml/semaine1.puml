@@ -45,14 +45,16 @@ package carte
         + "Create" Main(cartes: Pokemon[5])
         + getMain(): ArrayList<Pokemon>
         + getNbCartesMain(): Integer
+        + getLeftCard(): Pokemon
         + addCarte(pokemon: Pokemon)
+        + retirerCarte(poke: Pokemon)
         + estVide()
     }
 
     class Defausse
     {
         + "Create" Defausse()
-        + ajoutCarte(Pokemon poke)
+        + ajoutCarte(poke: Pokemon)
     }
 }
 
@@ -71,7 +73,7 @@ package player
     {
         + "Create" Bot()
         + posePokemon()
-        + attaque(adversaire Terrain)
+        + attaque(adversaire: Terrain)
     }
 }
 
@@ -82,7 +84,9 @@ package deroulement
         - m_PokeAct: Pokemon[3]
 
         + "Create" Terrain()
-        + caseLibre(joueur: Joueur): boolean
+        + getTerrain(): Pokemon[]
+        + caseLibre(i: Integer): boolean
+        + placerPokemon(i: Integer, poke: Pokemon)
     }
 
     class Partie

@@ -9,8 +9,12 @@ public class Bot extends Joueur {
         super(numJoueur);
     }
 
-    public void posePokemon(){  // pose dans l'ordre de sa main
-        // caseVide du terrain = m_main.retirerCarte(0);
+    public void posePokemon(){  // pose dans l'ordre de sa main (carte de gauche)
+        for(int i = 0; i < m_terrain.getTerrain().length; i++){
+            if(m_terrain.caseLibre(i) == true){
+                m_terrain.placerPokemon(i, m_main.retirerCarte(m_main.getLeftCard()));
+            }
+        }
     }
 
     /*public void attaque(Terrain adversaire){

@@ -29,8 +29,13 @@ public class Joueur {
         }
     }
 
-    public void posePokemon(Pokemon poke){
-        // caseVide du terrain = m_main.retirerCarte(poke);
+    public void posePokemon(int indice, Pokemon poke){
+        if(m_terrain.caseLibre(indice) == true){
+            m_terrain.placerPokemon(indice, m_main.retirerCarte(poke));
+        }
+        else{
+            throw new IllegalArgumentException("la case choisie doit être vide");
+        }
     }
 
     public void attaque(Pokemon monPoke, Pokemon other){
