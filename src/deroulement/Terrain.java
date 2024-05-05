@@ -1,5 +1,7 @@
 package deroulement;
 
+import java.util.Arrays;
+
 import creature.Pokemon;
 
 public class Terrain {
@@ -10,16 +12,24 @@ public class Terrain {
     }
 
     public Pokemon[] getTerrain(){
-        return m_terrain;
+        return Arrays.copyOf(m_terrain, m_terrain.length);
     }
 
     // La case donnée est-elle vide ?
     public boolean caseLibre(int i){
+        if(i < 0 || i > 2)
+        {
+            throw new IllegalArgumentException("i doit être entre 0 et 3");
+        }
         return m_terrain[i] == null ? true : false;
     }
 
     // Place un Pokemon à l'emplacement indiqué
     public void placerPokemon(int i, Pokemon poke){
+        if(i < 0 || i > 2)
+        {
+            throw new IllegalArgumentException("i doit être entre 0 et 2");
+        }
         m_terrain[i] = poke;
     }
 }

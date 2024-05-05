@@ -11,7 +11,15 @@ public class Defausse {
         m_defausse = new ArrayList<>();
     }
 
+    public int getNbCartesDefausse(){
+        return m_defausse.size();
+    }
+
     public void ajoutCarte(Pokemon poke){
-        m_defausse.add(poke);
+        if(poke == null)
+        {
+            throw new NullPointerException("poke doit être non null");
+        }
+        m_defausse.add(new Pokemon(poke));
     }
 }

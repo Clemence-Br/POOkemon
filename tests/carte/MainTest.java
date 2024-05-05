@@ -115,4 +115,13 @@ public class MainTest {
         }
         assertEquals(true, main.estVide());
     }
+
+    // Test getLeftCard
+    @Test
+    public void test_mainGetLeftCard()
+    {
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Main main = new Main(cartes);
+        assertEquals(true, main.getLeftCard().equals(new Pokemon(120, 100, "Salamèche", Type.FEU)));
+    }
 }
