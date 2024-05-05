@@ -13,13 +13,18 @@ public class Joueur {
     protected Defausse m_defausse;
 
     public Joueur(int numJoueur){
+        if(numJoueur != 0 && numJoueur != 1){
+            throw new IllegalArgumentException("numJoueur doit valoir 0 ou 1");
+        }
         m_deck = new Deck(numJoueur);
 
         Pokemon[] firstCards = new Pokemon[5];
         for(int i = 0; i < firstCards.length; i++){
-            firstCards[i] = Pokemon.createRandomPokemon();
+            firstCards[i] = m_deck.getFirstCarte();
         }
         m_main = new Main(firstCards);
+        m_defausse = new Defausse();
+        m_terrain = new Terrain();
     }
 
     public void pioche(){
@@ -30,11 +35,17 @@ public class Joueur {
     }
 
     public void posePokemon(int indice, Pokemon poke){
-        if(m_terrain.caseLibre(indice) == true){
-            m_terrain.placerPokemon(indice, m_main.retirerCarte(poke));
+        if(poke == null){
+            throw new NullPointerException("poke doit être non null");
+        }
+        else if(indice < 0 || indice > 2){
+            throw new IllegalArgumentException("indice doit être entre 0 et 2");
+        }
+        else if(!m_terrain.caseLibre(indice)){
+            throw new IllegalArgumentException("la case choisie doit être vide");
         }
         else{
-            throw new IllegalArgumentException("la case choisie doit être vide");
+            m_terrain.placerPokemon(indice, m_main.retirerCarte(poke)); 
         }
     }
 
@@ -44,6 +55,6 @@ public class Joueur {
     }
 
     public boolean gameOver(){
-        return m_deck.estVide() ? (m_main.estVide() ? true : false) : false;
+        return m_deck.estVide() && m_main.estVide() && m_terrain.caseLibre(0) && m_terrain.caseLibre(1) && m_terrain.caseLibre(2);
     }
 }

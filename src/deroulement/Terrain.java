@@ -21,7 +21,7 @@ public class Terrain {
         {
             throw new IllegalArgumentException("i doit être entre 0 et 3");
         }
-        return m_terrain[i] == null ? true : false;
+        return m_terrain[i] == null;
     }
 
     // Place un Pokemon à l'emplacement indiqué
