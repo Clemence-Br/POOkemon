@@ -49,9 +49,14 @@ public class Joueur {
         }
     }
 
-    public void attaque(Pokemon monPoke, Pokemon other){
+    public void attaque(Pokemon monPoke, Pokemon other, Terrain terrainAdverse){
         // il faudra vérifier si les pokémons en paramètres sont bien dans les bons terrains
-        monPoke.attaque(other);
+        if(!m_terrain.appartientAuTerrain(monPoke) || terrainAdverse.appartientAuTerrain(other)){
+            throw new IllegalArgumentException("les pokémons choisis doivent êtres valide");
+        }
+        else{
+            monPoke.attaque(other);
+        }
     }
 
     public boolean gameOver(){

@@ -32,4 +32,13 @@ public class Terrain {
         }
         m_terrain[i] = poke;
     }
+
+    public boolean appartientAuTerrain(Pokemon poke){
+        for(Pokemon p : m_terrain){
+            if(p.equals(poke)){
+                return true;
+            }
+        }
+        return false;
+    }
 }

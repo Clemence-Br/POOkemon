@@ -28,6 +28,7 @@ public class Main {
     public int getNbCartesMain(){
         return m_main.size();
     }
+
     public Pokemon getLeftCard(){
         return m_main.get(0);
     }

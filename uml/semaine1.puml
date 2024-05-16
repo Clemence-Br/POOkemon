@@ -87,6 +87,7 @@ package deroulement
         + getTerrain(): Pokemon[]
         + caseLibre(i: Integer): boolean
         + placerPokemon(i: Integer, poke: Pokemon)
+        + appartientAuTerrain(poke: Pokemon)
     }
 
     class Partie
