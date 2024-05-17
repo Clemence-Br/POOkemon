@@ -41,4 +41,13 @@ public class Terrain {
         }
         return false;
     }
+
+    public boolean estVide(){
+        for(Pokemon poke : m_terrain){
+            if(poke != null){
+                return false;
+            }
+        }
+        return true;
+    }
 }

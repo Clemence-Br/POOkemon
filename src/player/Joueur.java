@@ -49,17 +49,19 @@ public class Joueur {
         }
     }
 
-    public void attaque(Pokemon monPoke, Pokemon other, Terrain terrainAdverse){
-        // il faudra vérifier si les pokémons en paramètres sont bien dans les bons terrains
-        if(!m_terrain.appartientAuTerrain(monPoke) || terrainAdverse.appartientAuTerrain(other)){
-            throw new IllegalArgumentException("les pokémons choisis doivent êtres valide");
-        }
-        else{
-            monPoke.attaque(other);
-        }
+    public void attaque(Pokemon monPoke, Pokemon other){
+        monPoke.attaque(other);
     }
 
     public boolean gameOver(){
         return m_deck.estVide() && m_main.estVide() && m_terrain.caseLibre(0) && m_terrain.caseLibre(1) && m_terrain.caseLibre(2);
+    }
+
+    public Terrain getMonTerrain(){
+        return m_terrain;
+    }
+
+    public Main getMaMain(){
+        return m_main;
     }
 }

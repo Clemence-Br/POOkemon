@@ -67,6 +67,8 @@ package player
         + posePokemon(poke: Pokemon)
         + attaque(monPoke: Pokemon, other: Pokemon)
         + gameOver(): boolean
+        + getMonTerrain(): Terrain
+        + getMaMain(): Main
     }
 
     class Bot
@@ -88,6 +90,7 @@ package deroulement
         + caseLibre(i: Integer): boolean
         + placerPokemon(i: Integer, poke: Pokemon)
         + appartientAuTerrain(poke: Pokemon)
+        + estVide(): boolean
     }
 
     class Partie
@@ -97,8 +100,10 @@ package deroulement
         - m_tour: Integer
 
         + "Create" Partie()
-        + aQuiLeTour(): Integer
-        + nextTurn()
+        - joueurSuivant()
+        - getPokemonTerrain(): Pokemon[]
+        - tourJoueur()
+        + partieGlobal()
     }
 }
 
