@@ -1,5 +1,6 @@
 package creature;
 
+import java.util.ArrayList;
 import java.util.Random;
 public class Pokemon {
     private int m_vie;
@@ -115,6 +116,21 @@ public class Pokemon {
 
     public boolean estMort(){
         return m_vie == 0 ? true : false;
+    }
+
+    public static int getMinVie(ArrayList<Pokemon> pokemons) {
+        if (pokemons == null || pokemons.isEmpty()) {
+            throw new IllegalArgumentException("La liste de pokemon ne pas être vide ou null");
+        }
+
+        int minHealth = pokemons.get(0).m_vie;
+        for (Pokemon pokemon : pokemons) {
+            if (pokemon.m_vie < minHealth) {
+                minHealth = pokemon.m_vie;
+            }
+        }
+
+        return minHealth;
     }
 
     @Override
