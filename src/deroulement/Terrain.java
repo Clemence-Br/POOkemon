@@ -12,7 +12,7 @@ public class Terrain {
     }
 
     public Pokemon[] getTerrain(){
-        return Arrays.copyOf(m_terrain, m_terrain.length);
+        return m_terrain;//Arrays.copyOf(m_terrain, m_terrain.length);
     }
 
     // La case donnée est-elle vide ?
