@@ -19,6 +19,7 @@ package creature
         + attaque(other: Pokemon): Integer
         + estMort()
         + {static} getMinVie(pokemons: ArrayList<Pokemon>): Integer
+        + equals(other Object): boolean
     }
 
     enum Type
@@ -48,13 +49,14 @@ package carte
         + getNbCartesMain(): Integer
         + getLeftCard(): Pokemon
         + addCarte(pokemon: Pokemon)
-        + retirerCarte(poke: Pokemon)
-        + estVide()
+        + retirerCarte(poke: Pokemon): Pokemon
+        + estVide(): boolean
     }
 
     class Defausse
     {
         + "Create" Defausse()
+        + getNbCartesDefausse(): Integer
         + ajoutCarte(poke: Pokemon)
     }
 }
@@ -63,13 +65,18 @@ package player
 {
     class Joueur
     {
-        + "Create" Joueur()
+        # m_nom : String
+
+        + "Create" Joueur(numJoueur: Integer)
         + pioche()
-        + posePokemon(poke: Pokemon)
+        + posePokemon(indice: Integer, poke: Pokemon)
         + attaque(monPoke: Pokemon, other: Pokemon)
         + gameOver(): boolean
         + getMonTerrain(): Terrain
         + getMaMain(): Main
+        + getMonDeck(): Deck
+        + getMaDefausse(): Defausse
+        + getNom(): String
     }
 
     class Bot
@@ -101,6 +108,7 @@ package deroulement
         + "Create" Terrain()
         + getTerrain(): Pokemon[]
         + caseLibre(i: Integer): boolean
+        + retirerPokemon(poke: Pokemon, defausse: Defausse)
         + placerPokemon(i: Integer, poke: Pokemon)
         + appartientAuTerrain(poke: Pokemon)
         + estVide(): boolean
@@ -108,8 +116,6 @@ package deroulement
 
     class Partie
     {
-        - m_joueurs: Joueur[2]
-        - m_joueurAct: Integer
         - m_tour: Integer
 
         + "Create" Partie()
@@ -117,6 +123,7 @@ package deroulement
         - getPokemonTerrain(): Pokemon[]
         - tourJoueur()
         + partieGlobal()
+        - reloadTerrain()
     }
 }
 
@@ -124,7 +131,18 @@ package visuel
 {
     class Affichage
     {
-
+        + {static} afficherTerrain(terrain: Terrain)
+        + {static} afficherTour(numTour: Integer, nom: String)
+        + {static} afficherMain(main: Main)
+        + {static} afficherPioche(deck: Deck)
+        + {static} afficherDefausse(defausse: Defausse)
+        + {static} afficherQuiPoser(main: Main)
+        + {static} afficherSiAttaquer(poke: Pokemon)
+        + {static} afficherQuiAttaquer(terrain: Terrain)
+        + {static} afficherAttaqueBot(tab: ArrayList<RecapDegat>)
+        + {static} afficherFinJeu(gagne: boolean)
+        + {static} ligneDeDemarcation()
+        + {static} afficherActionPiocher(nom: String, nbCartes: Integer)
     }
 }
 
@@ -140,6 +158,11 @@ Joueur "*" *---> "1\n #m_deck" Deck : possede\t\t >
 Joueur "*" *---> "1\n #m_main" Main : possede\t\t >
 Joueur "*" *---> "1\n #m_defausse" Defausse : possede\t\t >
 Joueur "*" *---> "1\n #m_terrain" Terrain : possede\t\t >
+
+Partie ..> Affichage : uses \t\t
+Partie "*" *---> "1\n -m_joueur" Joueur : possede\t\t >
+Partie "*" *---> "1\n -m_joueurAct" Joueur : possede\t\t >
+Partie "*" *---> "1\n -m_bot" Bot : possede\t\t >
 
 Bot ..> Pokemon : uses \t\t
 Bot -up-|> Joueur

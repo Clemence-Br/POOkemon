@@ -2,6 +2,7 @@ package deroulement;
 
 import java.util.Arrays;
 
+import carte.Defausse;
 import creature.Pokemon;
 
 public class Terrain {
@@ -12,19 +13,28 @@ public class Terrain {
     }
 
     public Pokemon[] getTerrain(){
-        return Arrays.copyOf(m_terrain, m_terrain.length);
+        return m_terrain;//Arrays.copyOf(m_terrain, m_terrain.length);
     }
 
-    // La case donnée est-elle vide ?
     public boolean caseLibre(int i){
         if(i < 0 || i > 2)
         {
-            throw new IllegalArgumentException("i doit être entre 0 et 3");
+            throw new IllegalArgumentException("i doit être entre 0 et 2");
         }
         return m_terrain[i] == null;
     }
 
-    // Place un Pokemon à l'emplacement indiqué
+    public void retirerPokemon(Pokemon poke, Defausse defausse){
+        if(poke.estMort()) {
+            for(int i = 0; i < m_terrain.length; i++){
+                if(m_terrain[i] == poke){
+                    m_terrain[i] = null;
+                    defausse.ajoutCarte(poke);
+                }
+            }
+        }
+    }
+
     public void placerPokemon(int i, Pokemon poke){
         if(i < 0 || i > 2)
         {

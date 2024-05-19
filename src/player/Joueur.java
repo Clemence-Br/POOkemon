@@ -5,8 +5,10 @@ import carte.Defausse;
 import carte.Main;
 import creature.Pokemon;
 import deroulement.Terrain;
+import visuel.Affichage;
 
 public class Joueur {
+    protected String m_nom;
     protected Deck m_deck;
     protected Main m_main;
     protected Terrain m_terrain;
@@ -25,10 +27,12 @@ public class Joueur {
         m_main = new Main(firstCards);
         m_defausse = new Defausse();
         m_terrain = new Terrain();
+        m_nom = "Joueur";
     }
 
     public void pioche(){
         int nbCartesAPiocher = 5 - m_main.getNbCartesMain();
+        Affichage.afficherActionPiocher(m_nom, nbCartesAPiocher);
         for(int i = 0; i < nbCartesAPiocher; i++){
             m_main.addCarte(m_deck.getFirstCarte());
         }
@@ -64,4 +68,10 @@ public class Joueur {
     public Main getMaMain(){
         return m_main;
     }
+
+    public Deck getMonDeck(){return m_deck;}
+
+    public Defausse getMaDefausse(){return m_defausse;}
+
+    public String getNom(){return m_nom;}
 }

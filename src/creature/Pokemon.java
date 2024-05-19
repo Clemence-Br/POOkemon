@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Random;
 public class Pokemon {
     private int m_vie;
+    private int m_vieMax;
     private int m_attaque;
     private String m_nom;
     Type m_type;
@@ -31,6 +32,7 @@ public class Pokemon {
 
     public Pokemon(int vie, int attaque, String nom, Type type){ // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
         m_vie = vie;
+        m_vieMax = vie;
         m_attaque = attaque;
         m_nom = nom;
         m_type = type;
@@ -39,6 +41,7 @@ public class Pokemon {
     public Pokemon(Pokemon otherPok)
     {
         m_vie = otherPok.m_vie;
+        m_vieMax = otherPok.m_vieMax;
         m_attaque = otherPok.m_attaque;
         m_nom = otherPok.m_nom;
         m_type = otherPok.m_type;
@@ -67,6 +70,10 @@ public class Pokemon {
 
     public int getVie() {
         return m_vie;
+    }
+
+    public int getVieMax(){
+        return m_vieMax;
     }
 
     public int getAttaque() {
