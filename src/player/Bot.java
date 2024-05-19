@@ -18,7 +18,7 @@ public class Bot extends Joueur {
 
     public void posePokemon(){
         for(int i = 0; i < m_terrain.getTerrain().length; i++){
-            if(m_terrain.caseLibre(i)){
+            if(m_terrain.caseLibre(i) && !m_main.estVide()){
                 m_terrain.placerPokemon(i, m_main.retirerCarte(m_main.getLeftCard()));
             }
         }
