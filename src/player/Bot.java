@@ -45,16 +45,12 @@ public class Bot extends Joueur {
             }
 
             pokemonPossible = pokemonPossible.size() == 0 ? new ArrayList<>(Arrays.asList(adversaire.getTerrain())) : pokemonPossible;
-            pokemonPossible.removeIf(pokemon -> pokemon == null);
-            if(pokemonPossible.isEmpty()){
-             continue;
-            }
 
             ArrayList<Pokemon> pokeMinHealth = new ArrayList<>();
             int minHealth = Pokemon.getMinVie(pokemonPossible);
-            for (Pokemon pokemon : pokemonPossible) {
-                if(pokemon.getVie() == minHealth) {
-                    pokeMinHealth.add(pokemon);
+            for (Pokemon pokemonAdversaire : pokemonPossible) {
+                if(pokemonAdversaire != null && pokemonAdversaire.getVie() == minHealth) {
+                    pokeMinHealth.add(pokemonAdversaire);
                 }
             }
 

@@ -7,6 +7,7 @@ import creature.Pokemon;
 import deroulement.Partie;
 import deroulement.Terrain;
 import player.Joueur;
+import player.RecapDegat;
 
 import java.util.ArrayList;
 
@@ -96,13 +97,13 @@ public class Affichage {
         System.out.println(result);
     }
 
-    /*public static void afficherAttaqueBot(ArrayList<RecapDegat> tab){
+    public static void afficherAttaqueBot(ArrayList<RecapDegat> tab){
         String result = "";
         for(RecapDegat recap : tab){
-            result += recap.getNomPokeAttaque() + " inflige " + recap.getPokeDmgInflige() + " à " + recap.getNomPokeDef() + "\n";
+            result += recap.getNomPokeAtt() + " inflige " + recap.getDmgInflige() + " à " + recap.getNomPokeDef() + "\n";
         }
         System.out.println(result);
-    }*/
+    }
 
     public static void afficherFinJeu(boolean gagne){
         if(gagne){
