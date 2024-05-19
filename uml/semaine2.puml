@@ -16,7 +16,7 @@ package creature
         + getAttaque(): Integer
         + getType(): Type
         + takeDmg(dmg: Integer)
-        + attaque(other: Pokemon)
+        + attaque(other: Pokemon): Integer
         + estMort()
         + {static} getMinVie(pokemons: ArrayList<Pokemon>): Integer
         + equals(other Object): boolean
@@ -83,7 +83,19 @@ package player
     {
         + "Create" Bot()
         + posePokemon()
-        + attaque(adversaire: Terrain)
+        + attaque(adversaire: Terrain): ArrayList<RecapDegat>
+    }
+
+    class RecapDegat
+    {
+        - m_nomPokeAtt: String
+        - m_nomPokeDef: String
+        - m_dmgInflige: Integer
+
+        ~ "Create" RecapDegat()
+        + getNomPokeAtt(): String
+        + getNomPokeDef(): String
+        + getDmgInflige(): Integer  
     }
 }
 
