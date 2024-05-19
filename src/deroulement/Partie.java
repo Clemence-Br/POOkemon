@@ -118,8 +118,7 @@ public class Partie {
                 } catch (InterruptedException e) {
                     System.out.println("Veuillez attendre que le bot finisse son action");
                 }
-                m_bot.attaque(m_joueur.getMonTerrain(), m_joueur.getMaDefausse());
-                //Affichage.afficherAttaqueBot(m_bot.attaque(m_joueur.getMonTerrain()));
+                Affichage.afficherAttaqueBot(m_bot.attaque(m_joueur.getMonTerrain(), m_joueur.getMaDefausse()));
                 reloadTerrain();
             }
         }
