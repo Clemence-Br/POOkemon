@@ -94,24 +94,29 @@ public class Pokemon {
         return false;
     }
 
-    public void attaque(Pokemon other){
+    public int attaque(Pokemon other){
         if(other == null)
         {
             throw new NullPointerException("other doit être non null");
         }
+        int dmg = 0;
         // 0 = resistance
         if(Type.affinite(m_type,other.m_type) == 0){
-            other.takeDmg(m_attaque - 10);
+            dmg = m_attaque - 10;
+            other.takeDmg(dmg);
         }
 
         // 1 = neutre
         else if(Type.affinite(m_type,other.m_type) == 1){
-            other.takeDmg(m_attaque);
+            dmg = m_attaque;
+            other.takeDmg(dmg);
         }
         // 2 = faiblesse
         else if(Type.affinite(m_type,other.m_type) == 2){
-            other.takeDmg(m_attaque + 10);
+            dmg = m_attaque + 10;
+            other.takeDmg(dmg);
         }
+        return dmg;
     }
 
     public boolean estMort(){

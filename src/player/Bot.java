@@ -21,9 +21,11 @@ public class Bot extends Joueur {
         }
     }
 
-    public void attaque(Terrain adversaire){
+    public ArrayList<RecapDegat> attaque(Terrain adversaire){
+        ArrayList<RecapDegat> recap = new ArrayList<>();
         for (Pokemon pokemonBot : super.m_terrain.getTerrain()) {
             ArrayList<Pokemon> pokemonPossible = new ArrayList<>();
+            
             for (Pokemon pokemonAdversaire : adversaire.getTerrain()) {
                 if(Type.affinite(pokemonBot.getType(), pokemonAdversaire.getType()) == 2) {
                     pokemonPossible.add(pokemonAdversaire);
@@ -31,7 +33,7 @@ public class Bot extends Joueur {
             }
 
             if(pokemonPossible.size() == 1) {
-                pokemonBot.attaque(pokemonPossible.get(0));
+                recap.add(new RecapDegat(pokemonBot.getNom(),pokemonPossible.get(0).getNom(),pokemonBot.attaque(pokemonPossible.get(0))));
                 continue;
             }
 
@@ -46,12 +48,14 @@ public class Bot extends Joueur {
             }
 
             if(pokeMinHealth.size() == 1) {
-                pokemonBot.attaque(pokeMinHealth.get(0));
+                recap.add(new RecapDegat(pokemonBot.getNom(),pokeMinHealth.get(0).getNom(),pokemonBot.attaque(pokeMinHealth.get(0))));
                 continue;
             }
 
             Random rnd = new Random();
-            pokemonBot.attaque(pokeMinHealth.get(rnd.nextInt(pokeMinHealth.size())));
+            int rndNumber = rnd.nextInt(pokeMinHealth.size());
+            recap.add(new RecapDegat(pokemonBot.getNom(),pokeMinHealth.get(rndNumber).getNom(),pokemonBot.attaque(pokeMinHealth.get(rndNumber))));
         }
+        return recap;
     }
 }
