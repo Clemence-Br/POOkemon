@@ -18,7 +18,7 @@ public class Partie {
         // nombre aléatoire pour déterminer si le joueur est 1er(0) ou 2ème(1)
         // et donne le chiffre inverse au bot
         Random r = new Random();
-        int n = r.nextInt(1);
+        int n = r.nextInt(2);
 
         m_joueur = new Joueur(n);
         m_bot = new Bot(n == 0 ? 1 : 0);
@@ -38,7 +38,10 @@ public class Partie {
         Scanner saisie = new Scanner(System.in);
         reloadTerrain();
         // Pioche
-        m_joueurAct.pioche();
+        if(!m_joueurAct.getMonDeck().estVide()){
+            m_joueurAct.pioche();
+        }
+
         if(m_joueurAct.getNom().equals("Joueur")){
             // Place
             for(int i = 0; i < getPokemonTerrain().length; i++){
@@ -46,9 +49,13 @@ public class Partie {
                     Affichage.afficherQuiPoser(m_joueur.getMaMain());
                     int choix = -1;
                     do {
+                        System.out.println("Veuillez saisir un nombre entre O et 5");
+                        while (!saisie.hasNextInt()) {
+                            saisie.next();
+                        }
                         choix = saisie.nextInt();
                     }
-                    while(choix < 0 || choix > 4);
+                    while (choix < 0 || choix > 5);
 
                     Pokemon pokemon = new Pokemon(m_joueur.getMaMain().getMain().get(choix));
                     m_joueur.posePokemon(i,pokemon);
@@ -59,24 +66,39 @@ public class Partie {
             if(!m_bot.getMonTerrain().estVide()){
                 for(Pokemon poke : getPokemonTerrain()){
                     Affichage.afficherSiAttaquer(poke);
-                    String choixAttaque = saisie.next();
+                    String choixAttaque = "";
+                    do {
+                        choixAttaque = saisie.next();
+                    }
+                    while(!choixAttaque.equals("o") && !choixAttaque.equals("n"));
                     boolean attaque = !choixAttaque.equals("o") ? false : true;
+
                     if(attaque){
                         int choixPokemon = -1;
                         do {
                             Affichage.afficherQuiAttaquer(m_bot.getMonTerrain());
+                            while (!saisie.hasNextInt()) {
+                                Affichage.afficherQuiAttaquer(m_bot.getMonTerrain());
+                                saisie.next();
+                            }
                             choixPokemon = saisie.nextInt();
                         }
-                        while(choixPokemon < 0 || choixPokemon > 2);
+                        while(choixPokemon < 0 || choixPokemon > 2 || m_bot.getMonTerrain().getTerrain()[choixPokemon] == null);
 
                         Pokemon otherPoke = m_bot.getMonTerrain().getTerrain()[choixPokemon];
                         m_joueur.attaque(poke,otherPoke);
+                        m_bot.getMonTerrain().retirerPokemon(otherPoke, m_bot.getMaDefausse());
                         reloadTerrain();
                     }
                 }
             }
         }
         else{
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                System.out.println("Veuillez attendre que le bot finisse son action");
+            }
             // Place
             reloadTerrain();
             m_bot.posePokemon();
@@ -94,6 +116,7 @@ public class Partie {
                 } catch (InterruptedException e) {
                     System.out.println("Veuillez attendre que le bot finisse son action");
                 }
+                m_bot.attaque(m_joueur.getMonTerrain(), m_joueur.getMaDefausse());
                 //Affichage.afficherAttaqueBot(m_bot.attaque(m_joueur.getMonTerrain()));
                 reloadTerrain();
             }
@@ -104,7 +127,6 @@ public class Partie {
         while(!m_joueur.gameOver() && !m_bot.gameOver()){
             tourJoueur();
             joueurSuivant();
-            reloadTerrain();
             tourJoueur();
             m_tour++;
             joueurSuivant();

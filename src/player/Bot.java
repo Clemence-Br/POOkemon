@@ -3,6 +3,8 @@ package player;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
+
+import carte.Defausse;
 import creature.Pokemon;
 import creature.Type;
 import deroulement.Terrain;
@@ -22,23 +24,31 @@ public class Bot extends Joueur {
         }
     }
 
-    public void attaque(Terrain adversaire){
+    public void attaque(Terrain adversaire, Defausse defausseAdverse){
         for (Pokemon pokemonBot : super.m_terrain.getTerrain()) {
+            if(pokemonBot == null){
+                continue;
+            }
             ArrayList<Pokemon> pokemonPossible = new ArrayList<>();
             for (Pokemon pokemonAdversaire : adversaire.getTerrain()) {
-                if(Type.affinite(pokemonBot.getType(), pokemonAdversaire.getType()) == 2) {
+                if(pokemonAdversaire != null && Type.affinite(pokemonBot.getType(), pokemonAdversaire.getType()) == 2) {
                     pokemonPossible.add(pokemonAdversaire);
                 }
             }
 
             if(pokemonPossible.size() == 1) {
                 pokemonBot.attaque(pokemonPossible.get(0));
+                adversaire.retirerPokemon(pokemonPossible.get(0), defausseAdverse);
                 continue;
             }
 
             pokemonPossible = pokemonPossible.size() == 0 ? new ArrayList<>(Arrays.asList(adversaire.getTerrain())) : pokemonPossible;
-            ArrayList<Pokemon> pokeMinHealth = new ArrayList<>();
+            pokemonPossible.removeIf(pokemon -> pokemon == null);
+            if(pokemonPossible.isEmpty()){
+             continue;
+            }
 
+            ArrayList<Pokemon> pokeMinHealth = new ArrayList<>();
             int minHealth = Pokemon.getMinVie(pokemonPossible);
             for (Pokemon pokemon : pokemonPossible) {
                 if(pokemon.getVie() == minHealth) {
@@ -48,11 +58,14 @@ public class Bot extends Joueur {
 
             if(pokeMinHealth.size() == 1) {
                 pokemonBot.attaque(pokeMinHealth.get(0));
+                adversaire.retirerPokemon(pokeMinHealth.get(0), defausseAdverse);
                 continue;
             }
 
             Random rnd = new Random();
-            pokemonBot.attaque(pokeMinHealth.get(rnd.nextInt(pokeMinHealth.size())));
+            Pokemon pokeAattaquer = pokeMinHealth.get(rnd.nextInt(pokeMinHealth.size()));
+            pokemonBot.attaque(pokeAattaquer);
+            adversaire.retirerPokemon(pokeAattaquer, defausseAdverse);
         }
     }
 }

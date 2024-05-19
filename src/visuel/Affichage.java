@@ -18,7 +18,7 @@ public class Affichage {
         String[] noms = new String[3];
 
         for (int i = 0; i < 3; i++) {
-            if (i < terrain.getTerrain().length && terrain.getTerrain()[i] != null && !terrain.getTerrain()[i].estMort()){
+            if (i < terrain.getTerrain().length && terrain.getTerrain()[i] != null){
                 attaques[i] = String.valueOf(terrain.getTerrain()[i].getAttaque());
                 vies[i] = terrain.getTerrain()[i].getVie() + "/" + terrain.getTerrain()[i].getVieMax();
                 affinites[i] = String.valueOf(terrain.getTerrain()[i].getType());
@@ -89,7 +89,9 @@ public class Affichage {
     public static void afficherQuiAttaquer(Terrain terrain){
         String result = "Quel pokémon voulez-vous attaquer :\n";
         for(int i = 0; i < terrain.getTerrain().length; i++){
-            result += terrain.getTerrain()[i].getNom() + " : " + i + "\n";
+            if(terrain.getTerrain()[i] != null){
+                result += terrain.getTerrain()[i].getNom() + " : " + i + "\n";
+            }
         }
         System.out.println(result);
     }
