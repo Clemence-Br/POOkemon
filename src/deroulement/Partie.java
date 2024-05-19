@@ -45,7 +45,7 @@ public class Partie {
         if(m_joueurAct.getNom().equals("Joueur")){
             // Place
             for(int i = 0; i < getPokemonTerrain().length; i++){
-                if(getPokemonTerrain()[i] == null){
+                if(getPokemonTerrain()[i] == null && !m_joueur.getMaMain().estVide()){
                     Affichage.afficherQuiPoser(m_joueur.getMaMain());
                     int choix = -1;
                     do {
@@ -64,31 +64,33 @@ public class Partie {
             }
             //Attaque
             if(!m_bot.getMonTerrain().estVide()){
-                for(Pokemon poke : getPokemonTerrain()){
-                    Affichage.afficherSiAttaquer(poke);
-                    String choixAttaque = "";
-                    do {
-                        choixAttaque = saisie.next();
-                    }
-                    while(!choixAttaque.equals("o") && !choixAttaque.equals("n"));
-                    boolean attaque = !choixAttaque.equals("o") ? false : true;
-
-                    if(attaque){
-                        int choixPokemon = -1;
+                for(int i = 0; i < getPokemonTerrain().length; i++){
+                    if(getPokemonTerrain()[i] != null) {
+                        Affichage.afficherSiAttaquer(getPokemonTerrain()[i]);
+                        String choixAttaque = "";
                         do {
-                            Affichage.afficherQuiAttaquer(m_bot.getMonTerrain());
-                            while (!saisie.hasNextInt()) {
-                                Affichage.afficherQuiAttaquer(m_bot.getMonTerrain());
-                                saisie.next();
-                            }
-                            choixPokemon = saisie.nextInt();
+                            choixAttaque = saisie.next();
                         }
-                        while(choixPokemon < 0 || choixPokemon > 2 || m_bot.getMonTerrain().getTerrain()[choixPokemon] == null);
+                        while (!choixAttaque.equals("o") && !choixAttaque.equals("n"));
+                        boolean attaque = !choixAttaque.equals("o") ? false : true;
 
-                        Pokemon otherPoke = m_bot.getMonTerrain().getTerrain()[choixPokemon];
-                        m_joueur.attaque(poke,otherPoke);
-                        m_bot.getMonTerrain().retirerPokemon(otherPoke, m_bot.getMaDefausse());
-                        reloadTerrain();
+                        if (attaque) {
+                            int choixPokemon = -1;
+                            do {
+                                Affichage.afficherQuiAttaquer(m_bot.getMonTerrain());
+                                while (!saisie.hasNextInt()) {
+                                    Affichage.afficherQuiAttaquer(m_bot.getMonTerrain());
+                                    saisie.next();
+                                }
+                                choixPokemon = saisie.nextInt();
+                            }
+                            while (choixPokemon < 0 || choixPokemon > 2 || m_bot.getMonTerrain().getTerrain()[choixPokemon] == null);
+
+                            Pokemon otherPoke = m_bot.getMonTerrain().getTerrain()[choixPokemon];
+                            m_joueur.attaque(getPokemonTerrain()[i], otherPoke);
+                            m_bot.getMonTerrain().retirerPokemon(otherPoke, m_bot.getMaDefausse());
+                            reloadTerrain();
+                        }
                     }
                 }
             }
@@ -116,8 +118,7 @@ public class Partie {
                 } catch (InterruptedException e) {
                     System.out.println("Veuillez attendre que le bot finisse son action");
                 }
-                m_bot.attaque(m_joueur.getMonTerrain(), m_joueur.getMaDefausse());
-                //Affichage.afficherAttaqueBot(m_bot.attaque(m_joueur.getMonTerrain()));
+                Affichage.afficherAttaqueBot(m_bot.attaque(m_joueur.getMonTerrain(), m_joueur.getMaDefausse()));
                 reloadTerrain();
             }
         }
