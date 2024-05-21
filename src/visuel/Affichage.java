@@ -4,12 +4,7 @@ import carte.Deck;
 import carte.Defausse;
 import carte.Main;
 import creature.Pokemon;
-import deroulement.Partie;
 import deroulement.Terrain;
-import player.Joueur;
-import player.RecapDegat;
-
-import java.util.ArrayList;
 
 public class Affichage {
     public static void afficherTerrain(Terrain terrain) {
@@ -97,11 +92,7 @@ public class Affichage {
         System.out.println(result);
     }
 
-    public static void afficherAttaqueBot(ArrayList<RecapDegat> tab){
-        String result = "";
-        for(RecapDegat recap : tab){
-            result += recap.getNomPokeAtt() + " inflige " + recap.getDmgInflige() + " à " + recap.getNomPokeDef() + "\n";
-        }
+    public static void afficherAttaqueBot(String result){
         System.out.println(result);
     }
 

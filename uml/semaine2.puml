@@ -83,19 +83,7 @@ package player
     {
         + "Create" Bot()
         + posePokemon()
-        + attaque(adversaire: Terrain): ArrayList<RecapDegat>
-    }
-
-    class RecapDegat
-    {
-        - m_nomPokeAtt: String
-        - m_nomPokeDef: String
-        - m_dmgInflige: Integer
-
-        ~ "Create" RecapDegat()
-        + getNomPokeAtt(): String
-        + getNomPokeDef(): String
-        + getDmgInflige(): Integer  
+        + attaque(adversaire: Terrain, defausseAdverse: Defausse): String
     }
 }
 

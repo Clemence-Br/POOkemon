@@ -24,8 +24,8 @@ public class Bot extends Joueur {
         }
     }
 
-    public ArrayList<RecapDegat> attaque(Terrain adversaire, Defausse defausseAdverse){
-        ArrayList<RecapDegat> recap = new ArrayList<>();
+    public String attaque(Terrain adversaire, Defausse defausseAdverse){
+        String attaquesBot = "";
         for (Pokemon pokemonBot : super.m_terrain.getTerrain()) {
             if(pokemonBot == null){
                 continue;
@@ -39,7 +39,7 @@ public class Bot extends Joueur {
             }
 
             if(pokemonPossible.size() == 1) {
-                recap.add(new RecapDegat(pokemonBot.getNom(),pokemonPossible.get(0).getNom(),pokemonBot.attaque(pokemonPossible.get(0))));
+                attaquesBot += pokemonBot.getNom() + " inflige " + pokemonBot.attaque(pokemonPossible.get(0)) + "pv à " + pokemonPossible.get(0).getNom() + "\n";
                 adversaire.retirerPokemon(pokemonPossible.get(0), defausseAdverse);
                 continue;
             }
@@ -55,7 +55,7 @@ public class Bot extends Joueur {
             }
 
             if(pokeMinHealth.size() == 1) {
-                recap.add(new RecapDegat(pokemonBot.getNom(),pokeMinHealth.get(0).getNom(),pokemonBot.attaque(pokeMinHealth.get(0))));
+                attaquesBot += pokemonBot.getNom() + " inflige " + pokemonBot.attaque(pokeMinHealth.get(0)) + "pv à " + pokeMinHealth.get(0).getNom() + "\n";
                 adversaire.retirerPokemon(pokeMinHealth.get(0), defausseAdverse);
                 continue;
             }
@@ -63,9 +63,9 @@ public class Bot extends Joueur {
             Random rnd = new Random();
             int rndNumber = rnd.nextInt(pokeMinHealth.size());
             Pokemon pokeAattaquer = pokeMinHealth.get(rndNumber);
-            recap.add(new RecapDegat(pokemonBot.getNom(),pokeMinHealth.get(rndNumber).getNom(),pokemonBot.attaque(pokeAattaquer)));
+            attaquesBot += pokemonBot.getNom() + " inflige " + pokemonBot.attaque(pokeAattaquer) + "pv à " + pokeMinHealth.get(rndNumber).getNom() + "\n";
             adversaire.retirerPokemon(pokeAattaquer, defausseAdverse);
         }
-        return recap;
+        return attaquesBot;
     }
 }
