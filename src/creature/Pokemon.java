@@ -72,11 +72,12 @@ public class Pokemon {
 
         String nom = m_nomPossible[r.nextInt(m_nomPossible.length)];
 
-        Type type = Type.values()[new Random().nextInt(Type.values().length)];
+        Type type = Type.values()[new Random().nextInt(4)];
 
         Pouvoir pouvoir = null;
         if(new Random().nextInt(2) == 1) {
             // Faire le tirage du pouvoir
+
         }
 
         int resistance = 0;
@@ -103,6 +104,8 @@ public class Pokemon {
     public Type getType() {
         return m_type;
     }
+
+    public int getResistance(){return m_resistance;}
 
     public void setVie(int vie) {
         m_vie = vie;
