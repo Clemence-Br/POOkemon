@@ -101,6 +101,10 @@ public class Pokemon {
         m_resistance += ajout;
     }
 
+    public void setType(Type type){
+        m_type = type;
+    }
+
     public boolean takeDmg(int dmg){
         if(dmg >= 0){
             if(m_vie - dmg + m_resistance < 0){

@@ -35,7 +35,6 @@ public class Partie {
     }
 
     private void tourJoueur(){
-        Scanner saisie = new Scanner(System.in);
         reloadTerrain();
         // Pioche
         if(!m_joueurAct.getMonDeck().estVide()){
@@ -43,13 +42,13 @@ public class Partie {
         }
 
         if(m_joueurAct.getNom().equals("Joueur")){
+            Scanner saisie = new Scanner(System.in);
             // Place
             for(int i = 0; i < getPokemonTerrain().length; i++){
                 if(getPokemonTerrain()[i] == null && !m_joueur.getMaMain().estVide()){
                     Affichage.afficherQuiPoser(m_joueur.getMaMain());
                     int choix = -1;
                     do {
-                        System.out.println("Veuillez saisir un nombre correspondant au pokémon que vous voulez jouer");
                         while (!saisie.hasNextInt()) {
                             saisie.next();
                         }
@@ -94,6 +93,7 @@ public class Partie {
                     }
                 }
             }
+            saisie.close();
         }
         else{
             try {

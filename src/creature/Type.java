@@ -4,7 +4,9 @@ public enum Type {
     TERRE,
     EAU,
     FEU,
-    AIR;
+    AIR,
+    ETHER,
+    PLOMB;
 
     // Renvoie 0, 1 ou 2 en fonction de la faiblesse ou de la resistance de defPoke :
     // - 0 : Resistance
@@ -33,6 +35,10 @@ public enum Type {
                 if(defType == TERRE) return 2;
                 else if(defType == FEU) return 0;
                 else return 1;
+            case ETHER:
+                return 2;
+            case PLOMB:
+                return 0;
             default:
                 return -1; // Cas impossible
         }

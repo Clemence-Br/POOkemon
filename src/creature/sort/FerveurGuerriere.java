@@ -16,17 +16,18 @@ public class FerveurGuerriere extends Pouvoir{
         Scanner saisie = new Scanner(System.in);
         int choix = -1;
         do {
-            System.out.println("Sur quel pokémon voulez-vous appliquer cet effet ?\n");
+            System.out.println("Sur quel pokémon voulez-vous appliquer cet effet ?");
+            System.out.println("Veuillez choisir saisir un nombre entre 0 et 2");
             while (!saisie.hasNextInt()) {
                 saisie.next();
             }
             choix = saisie.nextInt();
         }
         while (choix < 0 || choix > 2 || joueur.getMonTerrain().getTerrain()[choix] == null);
-
+        saisie.close();
+        
         Pokemon poke = joueur.getMonTerrain().getTerrain()[choix];
         poke.setAttaque(10);
-
         return " utilise Ferveur guerrière sur " + poke.getNom() + " qui inflige maintenant 10 dégàts supplémentaires !\n";
     }
 }
