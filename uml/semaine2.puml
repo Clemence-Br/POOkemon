@@ -6,20 +6,34 @@ package creature
     class Pokemon
     {
         - m_vie : Integer
+        - m_vieMax : Integer
         - m_attaque : Integer
         - m_nom : String
+        - m_type : Type
+        - m_resistance : int
+        - m_pouvoir : Pouvoir
         - {static} m_nomPossible : String[100]
 
         - "Create" Pokemon(vie: Integer, attaque: Integer, nom: String, type: Type)
+        - "Create" Pokemon(otherPok: Pokemon)
         + {static} createRandomPokemon(): Pokemon
         + getVie(): Integer
+        + getVieMax(): Integer
         + getAttaque(): Integer
+        + getNom(): String
         + getType(): Type
-        + takeDmg(dmg: Integer)
+        + getResistance(): Integer
+        + setVie(vie: Integer)
+        + setAttaque(ajout: Integer)
+        + setType(type: Type)
+        + setResistance(ajout: Integer)
+        + utilisePouvoir(joueur: Pouvoir, joueurAdversaire)
+        + takeDmg(dmg: Integer): Boolean
+        + soin(vie: Integer): Boolean
         + attaque(other: Pokemon): Integer
-        + estMort()
+        + estMort(): Boolean
         + {static} getMinVie(pokemons: ArrayList<Pokemon>): Integer
-        + equals(other Object): boolean
+        + equals(other Object): Boolean
     }
 
     enum Type
@@ -28,6 +42,8 @@ package creature
         EAU
         FEU
         AIR
+        ETHER
+        PLOMB
         + {static} affinite(attType: Type, defType: Type): Integer
     }
 
@@ -46,45 +62,52 @@ package creature
             + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
-        class Necromancie
-        {
-
-        }
-
-        class Manipulation
-        {
-
-        }
-
         class Resistance
         {
-
+            + "Create" Pouvoir()
+            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class FerveurGuerriere
         {
-
+            + "Create" Pouvoir()
+            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class Peur
         {
-
-        }
-
-        
-        class Berserk
-        {
-
+            + "Create" Pouvoir()
+            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class SoinTotal
         {
+            + "Create" Pouvoir()
+            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+        }
 
+        class SoinZone
+        {
+            + "Create" Pouvoir()
+            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class Kamikaze
         {
+            + "Create" Pouvoir()
+            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+        }
 
+        class Ether
+        {
+            + "Create" Pouvoir()
+            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+        }
+
+        class Plomb
+        {
+            + "Create" Pouvoir()
+            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
         }
     }
 }
@@ -95,7 +118,7 @@ package carte
     {
         + "Create" Deck(numJoueur: Integer)
         + getNbCartesDeck(): Integer
-        + estVide(): boolean
+        + estVide(): Boolean
         + getFirstCarte(): Pokemon
     }
 
@@ -107,7 +130,7 @@ package carte
         + getLeftCard(): Pokemon
         + addCarte(pokemon: Pokemon)
         + retirerCarte(poke: Pokemon): Pokemon
-        + estVide(): boolean
+        + estVide(): Boolean
     }
 
     class Defausse
@@ -128,7 +151,7 @@ package player
         + pioche()
         + posePokemon(indice: Integer, poke: Pokemon)
         + attaque(monPoke: Pokemon, other: Pokemon)
-        + gameOver(): boolean
+        + gameOver(): Boolean
         + getMonTerrain(): Terrain
         + getMaMain(): Main
         + getMonDeck(): Deck
@@ -152,11 +175,11 @@ package deroulement
 
         + "Create" Terrain()
         + getTerrain(): Pokemon[]
-        + caseLibre(i: Integer): boolean
+        + caseLibre(i: Integer): Boolean
         + retirerPokemon(poke: Pokemon, defausse: Defausse)
         + placerPokemon(i: Integer, poke: Pokemon)
         + appartientAuTerrain(poke: Pokemon)
-        + estVide(): boolean
+        + estVide(): Boolean
     }
 
     class Partie
@@ -185,7 +208,7 @@ package visuel
         + {static} afficherSiAttaquer(poke: Pokemon)
         + {static} afficherQuiAttaquer(terrain: Terrain)
         + {static} afficherAttaqueBot(tab: ArrayList<RecapDegat>)
-        + {static} afficherFinJeu(gagne: boolean)
+        + {static} afficherFinJeu(gagne: Boolean)
         + {static} ligneDeDemarcation()
         + {static} afficherActionPiocher(nom: String, nbCartes: Integer)
     }

@@ -7,7 +7,7 @@ import player.Joueur;
 import java.util.Scanner;
 
 public class Resistance extends Pouvoir {
-    public Resistance(String nom, String description, boolean unique) {
+    public Resistance() {
         super("Resistance", "Le Pokémon choisit un Pokémon de son camp (éventuellement lui-même). " +
                 "Jusqu'à la fin de la partie ou à la mort du Pokémon choisi, à chaque attaque reçue celui-ci subit subit 10 dégâts de moins.\n", true);
     }

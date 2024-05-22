@@ -6,7 +6,7 @@ import player.Joueur;
 import java.util.Scanner;
 
 public class Peur extends Pouvoir{
-    public Peur(String nom, String description, boolean unique) {
+    public Peur() {
         super("Peur", "Le Pokémon choisi un Pokémon du camp adverse.\n" +
                 " Jusqu'à la fin de la partie ou à la mort du Pokémon choisi, " +
                 "les attaques de celui-ci infligent 10 dégâts de moins.", true);
