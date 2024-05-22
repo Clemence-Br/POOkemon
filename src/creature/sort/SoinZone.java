@@ -1,0 +1,22 @@
+package creature.sort;
+
+import creature.Pokemon;
+import player.Joueur;
+
+public class SoinZone extends Pouvoir {
+    public SoinZone() {
+        super("Soin de Zone", "chaque Pokémon de son camp regagne 10 points de vie.", false);
+    
+    
+    }
+
+    public String utilise(Joueur joueur, Joueur joueurAdvesaire) {
+
+        String result = "";
+        for (Pokemon poke : joueur.getMonTerrain().getTerrain()) {
+            poke.soin(10);
+            result += poke.getNom() + " a été soigné de 10 points de vie";
+        }
+        return result;
+    }
+}

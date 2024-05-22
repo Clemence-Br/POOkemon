@@ -2,11 +2,15 @@ package creature;
 
 import java.util.ArrayList;
 import java.util.Random;
+
+import creature.sort.Pouvoir;
+import player.Joueur;
 public class Pokemon {
     private int m_vie;
     private int m_vieMax;
     private int m_attaque;
     private String m_nom;
+    private Pouvoir m_pouvoir;
     Type m_type;
 
     // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
@@ -30,12 +34,13 @@ public class Pokemon {
             "Feuillomagnétique", "Glacechoc", "Pyrosubsonique", "Électromagma", "Planteaile",
             "Hydrofurie", "Rocarafale", "Voltistalactite", "Aqualumière", "Feuillorage"};
 
-    public Pokemon(int vie, int attaque, String nom, Type type){ // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
+    public Pokemon(int vie, int attaque, String nom, Type type, Pouvoir pouvoir){ // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
         m_vie = vie;
         m_vieMax = vie;
         m_attaque = attaque;
         m_nom = nom;
         m_type = type;
+        m_pouvoir = pouvoir;
     }
 
     public Pokemon(Pokemon otherPok)
@@ -45,6 +50,7 @@ public class Pokemon {
         m_attaque = otherPok.m_attaque;
         m_nom = otherPok.m_nom;
         m_type = otherPok.m_type;
+        m_pouvoir = otherPok.m_pouvoir;
     }
 
     public static Pokemon createRandomPokemon(){
@@ -65,7 +71,12 @@ public class Pokemon {
 
         Type type = Type.values()[new Random().nextInt(Type.values().length)];
 
-        return new Pokemon(vie,attaque,nom,type);
+        Pouvoir pouvoir = null;
+        if(new Random().nextInt(2) == 1) {
+            // Faire le tirage du pouvoir
+        }
+
+        return new Pokemon(vie,attaque,nom,type, pouvoir);
     }
 
     public int getVie() {
@@ -88,6 +99,23 @@ public class Pokemon {
         return m_type;
     }
 
+    public void setVie(int vie) {
+        m_vie = vie;
+    }
+
+    public void utilisePouvoir(Joueur joueur, Joueur joueurAdversaire) {
+        m_pouvoir.utilise(joueur, joueurAdversaire);
+
+        if(m_pouvoir.getUnique()) {
+            m_pouvoir = null;
+        }
+
+        if(m_pouvoir.getNom() == "Kamikaze") {
+            this.setVie(0);
+            joueur.getMonTerrain().retirerPokemon(this, joueur.getMaDefausse());
+        }
+    }
+
     public boolean takeDmg(int dmg){
         if(dmg >= 0){
             if(m_vie - dmg < 0){
@@ -95,6 +123,19 @@ public class Pokemon {
             }
             else{
                 m_vie -= dmg;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public boolean soin(int vie) {
+        if(vie >= 0) {
+            if(m_vie + vie > m_vieMax) {
+                m_vie = m_vieMax;
+            }
+            else {
+                m_vie += vie;
             }
             return true;
         }
