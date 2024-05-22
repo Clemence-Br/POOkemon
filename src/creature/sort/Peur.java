@@ -28,6 +28,6 @@ public class Peur extends Pouvoir{
 
         Pokemon poke = joueurAdversaire.getMonTerrain().getTerrain()[choix];
         poke.setAttaque(-10);
-        return " utilise Peur sur " + poke.getNom() + " qui inflige maintenant 10 dégàts de moins !\n";
+        return poke.getNom() + " inflige maintenant 10 dégàts de moins !\n";
     }
 }

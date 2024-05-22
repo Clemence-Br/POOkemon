@@ -28,6 +28,6 @@ public class FerveurGuerriere extends Pouvoir{
         
         Pokemon poke = joueur.getMonTerrain().getTerrain()[choix];
         poke.setAttaque(10);
-        return " utilise Ferveur guerrière sur " + poke.getNom() + " qui inflige maintenant 10 dégàts supplémentaires !\n";
+        return poke.getNom() + "inflige maintenant 10 dégàts supplémentaires !\n";
     }
 }

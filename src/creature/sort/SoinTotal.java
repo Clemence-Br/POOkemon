@@ -29,6 +29,6 @@ public class SoinTotal extends Pouvoir {
         int vie = pokeChoix.getVieMax() - pokeChoix.getVie();
         pokeChoix.soin(vie);
 
-        return pokeChoix.getNom() + " a été soigné de " + vie + " points de vie. Il est desormait full vie";
+        return pokeChoix.getNom() + " a été soigné de " + vie + " points de vie. Il est desormait full vie !\n";
     }
 }

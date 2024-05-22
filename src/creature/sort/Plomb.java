@@ -29,6 +29,6 @@ public class Plomb extends Pouvoir{
 
         Pokemon poke = joueurAdversaire.getMonTerrain().getTerrain()[choix];
         poke.setType(Type.PLOMB);
-        return " utilise Plomb sur " + poke.getNom() + " qui est maintenant de type plomb !\n";
+        return poke.getNom() + " est maintenant de type plomb !\n";
     }
 }

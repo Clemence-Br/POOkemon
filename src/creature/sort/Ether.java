@@ -30,6 +30,6 @@ public class Ether extends Pouvoir{
 
         Pokemon poke = joueur.getMonTerrain().getTerrain()[choix];
         poke.setType(Type.ETHER);
-        return " utilise Ether sur " + poke.getNom() + " qui est maintenant de type ether !\n";
+        return poke.getNom() + " est maintenant de type ether !\n";
     }
 }

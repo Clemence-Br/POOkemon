@@ -28,6 +28,6 @@ public class Resistance extends Pouvoir {
 
         Pokemon poke = joueur.getMonTerrain().getTerrain()[choix];
         poke.setResistance(10);
-        return " utilise Resistance sur " + poke.getNom() + " qui inflige maintenant 10 dégàts de moins !\n";
+        return poke.getNom() + " inflige maintenant 10 dégàts de moins !\n";
     }
 }

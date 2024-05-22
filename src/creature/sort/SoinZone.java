@@ -15,7 +15,7 @@ public class SoinZone extends Pouvoir {
         String result = "";
         for (Pokemon poke : joueur.getMonTerrain().getTerrain()) {
             poke.soin(10);
-            result += poke.getNom() + " a été soigné de 10 points de vie";
+            result += poke.getNom() + " a été soigné de 10 points de vie !\n";
         }
         return result;
     }

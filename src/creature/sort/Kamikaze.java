@@ -28,6 +28,6 @@ public class Kamikaze extends Pouvoir {
         Pokemon pokeChoix = joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon];
         pokeChoix.setVie(0);
 
-        return pokeChoix.getNom() + " a été tué";
+        return pokeChoix.getNom() + " a été tué !\n";
     }
 }
