@@ -1,9 +1,17 @@
 package creature;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Random;
 
+import creature.sort.FerveurGuerriere;
+import creature.sort.Kamikaze;
+import creature.sort.Peur;
+import creature.sort.Plomb;
 import creature.sort.Pouvoir;
+import creature.sort.Resistance;
+import creature.sort.SoinTotal;
+import creature.sort.SoinZone;
 import player.Joueur;
 public class Pokemon {
     private int m_vie;
@@ -34,6 +42,8 @@ public class Pokemon {
             "Plantevague", "Hydrocristal", "Rocaplus", "Voltiglace", "Aquamétéore",
             "Feuillomagnétique", "Glacechoc", "Pyrosubsonique", "Électromagma", "Planteaile",
             "Hydrofurie", "Rocarafale", "Voltistalactite", "Aqualumière", "Feuillorage"};
+
+    private static ArrayList<Pouvoir> powerList = new ArrayList<>(Arrays.asList(new Ether(),new FerveurGuerriere(), new Kamikaze(), new Peur(), new Plomb(), new Resistance(), new SoinTotal(), new SoinTotal(), new SoinZone()));
 
     public Pokemon(int vie, int attaque, String nom, Type type, Pouvoir pouvoir, int resistance){ // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
         m_vie = vie;
@@ -76,7 +86,8 @@ public class Pokemon {
 
         Pouvoir pouvoir = null;
         if(new Random().nextInt(2) == 1) {
-            // Faire le tirage du pouvoir
+            int nb = new Random().nextInt(powerList.size());
+            pouvoir = powerList.remove(nb);
         }
 
         int resistance = 0;
