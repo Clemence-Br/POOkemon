@@ -1,0 +1,23 @@
+package creature;
+
+import player.Joueur;
+
+public abstract class Pouvoir {
+    private String m_nom;
+    private String m_description;
+    private boolean m_unique;
+
+    public String getNom() {
+        return m_nom;
+    }
+
+    public String getDescription() {
+        return m_description;
+    }
+
+    public boolean getUnique() {
+        return m_unique;
+    }
+
+    public abstract String utilise(Joueur joueur, Joueur joueurAdversaire);
+}

@@ -22,6 +22,59 @@ package creature
         + equals(other Object): boolean
     }
 
+    abstract class Pouvoir
+    {
+        - m_nom : String
+        - m_description : String
+        - m_unique : Boolean
+
+        + getNom(): String
+        + getDescription(): String
+        + getUnique(): Boolean
+        + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+    }
+
+    class Necromancie
+    {
+
+    }
+
+    class Manipulation
+    {
+
+    }
+
+    class Resistance
+    {
+
+    }
+
+    class FerveurGuerriere
+    {
+
+    }
+
+    class Peur
+    {
+
+    }
+
+    
+    class Berserk
+    {
+
+    }
+
+    class SoinTotal
+    {
+
+    }
+
+    class Kamikaze
+    {
+
+    }
+
     enum Type
     {
         TERRE
@@ -133,6 +186,15 @@ package visuel
         + {static} afficherActionPiocher(nom: String, nbCartes: Integer)
     }
 }
+
+Necromancie --|> Pouvoir
+Manipulation --|> Pouvoir
+Resistance --|> Pouvoir
+FerveurGuerriere --|> Pouvoir
+Peur --|> Pouvoir
+Berserk --|> Pouvoir
+SoinTotal --|> Pouvoir
+Kamikaze --|> Pouvoir
 
 Type ..> Type : uses \t\t
 Pokemon "*" *---> "1\n~m_type" Type : est de type\t\t >
