@@ -7,6 +7,12 @@ public abstract class Pouvoir {
     private String m_description;
     private boolean m_unique;
 
+    public Pouvoir(String nom, String description, boolean unique) {
+        m_nom = nom;
+        m_description = description;
+        m_unique = unique;
+    }
+
     public String getNom() {
         return m_nom;
     }

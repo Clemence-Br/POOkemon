@@ -21,7 +21,7 @@ package creature
         + {static} getMinVie(pokemons: ArrayList<Pokemon>): Integer
         + equals(other Object): boolean
     }
-    
+
     enum Type
     {
         TERRE
@@ -39,6 +39,7 @@ package creature
             - m_description : String
             - m_unique : Boolean
 
+            + "Create" Pouvoir(nom: String, description: String, unique: Boolean)
             + getNom(): String
             + getDescription(): String
             + getUnique(): Boolean
