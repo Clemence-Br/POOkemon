@@ -21,60 +21,7 @@ package creature
         + {static} getMinVie(pokemons: ArrayList<Pokemon>): Integer
         + equals(other Object): boolean
     }
-
-    abstract class Pouvoir
-    {
-        - m_nom : String
-        - m_description : String
-        - m_unique : Boolean
-
-        + getNom(): String
-        + getDescription(): String
-        + getUnique(): Boolean
-        + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
-    }
-
-    class Necromancie
-    {
-
-    }
-
-    class Manipulation
-    {
-
-    }
-
-    class Resistance
-    {
-
-    }
-
-    class FerveurGuerriere
-    {
-
-    }
-
-    class Peur
-    {
-
-    }
-
     
-    class Berserk
-    {
-
-    }
-
-    class SoinTotal
-    {
-
-    }
-
-    class Kamikaze
-    {
-
-    }
-
     enum Type
     {
         TERRE
@@ -82,6 +29,62 @@ package creature
         FEU
         AIR
         + {static} affinite(attType: Type, defType: Type): Integer
+    }
+
+    package sort
+    {
+        abstract class Pouvoir
+        {
+            - m_nom : String
+            - m_description : String
+            - m_unique : Boolean
+
+            + getNom(): String
+            + getDescription(): String
+            + getUnique(): Boolean
+            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+        }
+
+        class Necromancie
+        {
+
+        }
+
+        class Manipulation
+        {
+
+        }
+
+        class Resistance
+        {
+
+        }
+
+        class FerveurGuerriere
+        {
+
+        }
+
+        class Peur
+        {
+
+        }
+
+        
+        class Berserk
+        {
+
+        }
+
+        class SoinTotal
+        {
+
+        }
+
+        class Kamikaze
+        {
+
+        }
     }
 }
 

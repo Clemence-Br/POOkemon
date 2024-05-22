@@ -1,4 +1,4 @@
-package creature;
+package creature.sort;
 
 import player.Joueur;
 
