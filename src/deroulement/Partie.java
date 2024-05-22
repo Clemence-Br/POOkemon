@@ -35,7 +35,6 @@ public class Partie {
     }
 
     private void tourJoueur(){
-        Scanner saisie = new Scanner(System.in);
         reloadTerrain();
         // Pioche
         if(!m_joueurAct.getMonDeck().estVide()){
@@ -43,19 +42,19 @@ public class Partie {
         }
 
         if(m_joueurAct.getNom().equals("Joueur")){
+            Scanner saisie = new Scanner(System.in);
             // Place
             for(int i = 0; i < getPokemonTerrain().length; i++){
                 if(getPokemonTerrain()[i] == null && !m_joueur.getMaMain().estVide()){
                     Affichage.afficherQuiPoser(m_joueur.getMaMain());
                     int choix = -1;
                     do {
-                        System.out.println("Veuillez saisir un nombre entre O et 4");
                         while (!saisie.hasNextInt()) {
                             saisie.next();
                         }
                         choix = saisie.nextInt();
                     }
-                    while (choix < 0 || choix > 4);
+                    while (choix < 0 || choix > 4 || choix > m_joueur.getMaMain().getMain().size());
 
                     Pokemon pokemon = new Pokemon(m_joueur.getMaMain().getMain().get(choix));
                     m_joueur.posePokemon(i,pokemon);
@@ -94,6 +93,7 @@ public class Partie {
                     }
                 }
             }
+            saisie.close();
         }
         else{
             try {

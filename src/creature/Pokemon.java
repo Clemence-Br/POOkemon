@@ -10,8 +10,9 @@ public class Pokemon {
     private int m_vieMax;
     private int m_attaque;
     private String m_nom;
+    private Type m_type;
+    private int m_resistance;
     private Pouvoir m_pouvoir;
-    Type m_type;
 
     // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
     public static String[] m_nomPossible = {"Flamouss", "Voltiflame", "Aquavolt", "Feuillume", "Glaciala",
@@ -34,13 +35,14 @@ public class Pokemon {
             "Feuillomagnétique", "Glacechoc", "Pyrosubsonique", "Électromagma", "Planteaile",
             "Hydrofurie", "Rocarafale", "Voltistalactite", "Aqualumière", "Feuillorage"};
 
-    public Pokemon(int vie, int attaque, String nom, Type type, Pouvoir pouvoir){ // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
+    public Pokemon(int vie, int attaque, String nom, Type type, Pouvoir pouvoir, int resistance){ // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
         m_vie = vie;
         m_vieMax = vie;
         m_attaque = attaque;
         m_nom = nom;
         m_type = type;
         m_pouvoir = pouvoir;
+        m_resistance = resistance;
     }
 
     public Pokemon(Pokemon otherPok)
@@ -51,6 +53,7 @@ public class Pokemon {
         m_nom = otherPok.m_nom;
         m_type = otherPok.m_type;
         m_pouvoir = otherPok.m_pouvoir;
+        m_resistance = otherPok.m_resistance;
     }
 
     public static Pokemon createRandomPokemon(){
@@ -76,7 +79,9 @@ public class Pokemon {
             // Faire le tirage du pouvoir
         }
 
-        return new Pokemon(vie,attaque,nom,type, pouvoir);
+        int resistance = 0;
+
+        return new Pokemon(vie,attaque,nom,type, pouvoir, resistance);
     }
 
     public int getVie() {
@@ -103,6 +108,18 @@ public class Pokemon {
         m_vie = vie;
     }
 
+    public void setAttaque(int ajout){
+        m_attaque += ajout;
+    }
+
+    public void setType(Type type){
+        m_type = type;
+    }
+
+    public void setResistance(int ajout){
+        m_resistance += ajout;
+    }
+
     public void utilisePouvoir(Joueur joueur, Joueur joueurAdversaire) {
         m_pouvoir.utilise(joueur, joueurAdversaire);
 
@@ -118,11 +135,11 @@ public class Pokemon {
 
     public boolean takeDmg(int dmg){
         if(dmg >= 0){
-            if(m_vie - dmg < 0){
+            if(m_vie - dmg + m_resistance < 0){
                 m_vie = 0;
             }
             else{
-                m_vie -= dmg;
+                m_vie = m_vie - dmg + m_resistance;
             }
             return true;
         }
