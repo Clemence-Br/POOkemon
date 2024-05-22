@@ -49,13 +49,13 @@ public class Partie {
                     Affichage.afficherQuiPoser(m_joueur.getMaMain());
                     int choix = -1;
                     do {
-                        System.out.println("Veuillez saisir un nombre entre O et 4");
+                        System.out.println("Veuillez saisir un nombre correspondant au pokémon que vous voulez jouer");
                         while (!saisie.hasNextInt()) {
                             saisie.next();
                         }
                         choix = saisie.nextInt();
                     }
-                    while (choix < 0 || choix > 4);
+                    while (choix < 0 || choix > 4 || choix > m_joueur.getMaMain().getMain().size());
 
                     Pokemon pokemon = new Pokemon(m_joueur.getMaMain().getMain().get(choix));
                     m_joueur.posePokemon(i,pokemon);

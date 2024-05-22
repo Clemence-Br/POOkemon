@@ -7,6 +7,7 @@ public class Pokemon {
     private int m_vieMax;
     private int m_attaque;
     private String m_nom;
+    private int m_resistance;
     Type m_type;
 
     // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
@@ -30,12 +31,13 @@ public class Pokemon {
             "Feuillomagnétique", "Glacechoc", "Pyrosubsonique", "Électromagma", "Planteaile",
             "Hydrofurie", "Rocarafale", "Voltistalactite", "Aqualumière", "Feuillorage"};
 
-    public Pokemon(int vie, int attaque, String nom, Type type){ // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
+    public Pokemon(int vie, int attaque, String nom, Type type, int resistance){ // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
         m_vie = vie;
         m_vieMax = vie;
         m_attaque = attaque;
         m_nom = nom;
         m_type = type;
+        m_resistance = resistance;
     }
 
     public Pokemon(Pokemon otherPok)
@@ -45,6 +47,7 @@ public class Pokemon {
         m_attaque = otherPok.m_attaque;
         m_nom = otherPok.m_nom;
         m_type = otherPok.m_type;
+        m_resistance = otherPok.m_resistance;
     }
 
     public static Pokemon createRandomPokemon(){
@@ -65,7 +68,9 @@ public class Pokemon {
 
         Type type = Type.values()[new Random().nextInt(Type.values().length)];
 
-        return new Pokemon(vie,attaque,nom,type);
+        int resistance = 0;
+
+        return new Pokemon(vie,attaque,nom,type,resistance);
     }
 
     public int getVie() {
@@ -88,13 +93,21 @@ public class Pokemon {
         return m_type;
     }
 
+    public void setAttaque(int ajout){
+        m_attaque += ajout;
+    }
+
+    public void setResistance(int ajout){
+        m_resistance += ajout;
+    }
+
     public boolean takeDmg(int dmg){
         if(dmg >= 0){
-            if(m_vie - dmg < 0){
+            if(m_vie - dmg + m_resistance < 0){
                 m_vie = 0;
             }
             else{
-                m_vie -= dmg;
+                m_vie = m_vie - dmg + m_resistance;
             }
             return true;
         }
