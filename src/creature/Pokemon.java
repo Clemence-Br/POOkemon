@@ -4,14 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Random;
 
-import creature.sort.FerveurGuerriere;
-import creature.sort.Kamikaze;
-import creature.sort.Peur;
-import creature.sort.Plomb;
-import creature.sort.Pouvoir;
-import creature.sort.Resistance;
-import creature.sort.SoinTotal;
-import creature.sort.SoinZone;
+import creature.sort.*;
 import player.Joueur;
 public class Pokemon {
     private int m_vie;
@@ -43,7 +36,7 @@ public class Pokemon {
             "Feuillomagnétique", "Glacechoc", "Pyrosubsonique", "Électromagma", "Planteaile",
             "Hydrofurie", "Rocarafale", "Voltistalactite", "Aqualumière", "Feuillorage"};
 
-    private static ArrayList<Pouvoir> powerList = new ArrayList<>(Arrays.asList(new Ether(),new FerveurGuerriere(), new Kamikaze(), new Peur(), new Plomb(), new Resistance(), new SoinTotal(), new SoinTotal(), new SoinZone()));
+    private static ArrayList<Pouvoir> powerList = new ArrayList<>(Arrays.asList(new Ether(), new FerveurGuerriere(), new Kamikaze(), new Peur(), new Plomb(), new Resistance(), new SoinTotal(), new SoinTotal(), new SoinZone()));
 
     public Pokemon(int vie, int attaque, String nom, Type type, Pouvoir pouvoir, int resistance){ // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
         m_vie = vie;
@@ -85,7 +78,7 @@ public class Pokemon {
         Type type = Type.values()[new Random().nextInt(4)];
 
         Pouvoir pouvoir = null;
-        if(new Random().nextInt(2) == 1) {
+        if(new Random().nextInt(2) == 1 && !powerList.isEmpty()) {
             int nb = new Random().nextInt(powerList.size());
             pouvoir = powerList.remove(nb);
         }
@@ -116,6 +109,8 @@ public class Pokemon {
     }
 
     public int getResistance(){return m_resistance;}
+
+    public Pouvoir getPouvoir(){return m_pouvoir;}
 
     public void setVie(int vie) {
         m_vie = vie;
