@@ -59,55 +59,64 @@ package creature
             + getNom(): String
             + getDescription(): String
             + getUnique(): Boolean
-            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class Resistance
         {
             + "Create" Pouvoir()
-            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class FerveurGuerriere
         {
             + "Create" Pouvoir()
-            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class Peur
         {
             + "Create" Pouvoir()
-            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class SoinTotal
         {
             + "Create" Pouvoir()
-            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class SoinZone
         {
             + "Create" Pouvoir()
-            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class Kamikaze
         {
             + "Create" Pouvoir()
-            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class Ether
         {
             + "Create" Pouvoir()
-            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String
         }
 
         class Plomb
         {
             + "Create" Pouvoir()
-            + utilise(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String
         }
     }
 }

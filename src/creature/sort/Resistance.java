@@ -4,6 +4,7 @@ package creature.sort;
 import creature.Pokemon;
 import player.Joueur;
 
+import java.util.Random;
 import java.util.Scanner;
 
 public class Resistance extends Pouvoir {
@@ -12,7 +13,7 @@ public class Resistance extends Pouvoir {
                 "Jusqu'à la fin de la partie ou à la mort du Pokémon choisi, à chaque attaque reçue celui-ci subit subit 10 dégâts de moins.\n", true);
     }
 
-    public String utilise(Joueur joueur, Joueur joueurAdversaire){
+    public String utiliseJoueur(Joueur joueur, Joueur joueurAdversaire){
         Scanner saisie = new Scanner(System.in);
         int choix = -1;
         do {
@@ -29,5 +30,18 @@ public class Resistance extends Pouvoir {
         Pokemon poke = joueur.getMonTerrain().getTerrain()[choix];
         poke.setResistance(10);
         return poke.getNom() + " inflige maintenant 10 dégàts de moins !\n";
+    }
+
+    public String utiliseBot(Joueur joueur, Joueur joueurAdversaire){
+        Random rnd = new Random();
+        int choix = -1;
+        do {
+            choix = rnd.nextInt(3);
+        }
+        while (joueur.getMonTerrain().getTerrain()[choix] == null);
+
+        Pokemon poke = joueur.getMonTerrain().getTerrain()[choix];
+        poke.setResistance(10);
+        return poke.getNom() + " resiste de 10 dégàts de plus !\n";
     }
 }

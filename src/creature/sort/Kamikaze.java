@@ -1,5 +1,6 @@
 package creature.sort;
 
+import java.util.Random;
 import java.util.Scanner;
 
 import creature.Pokemon;
@@ -11,7 +12,7 @@ public class Kamikaze extends Pouvoir {
         super("Kamikaze", "le Pokémon choisi un Pokémon du camp adverse. Les deux Pokémons sont alors éliminés.", true);
     }
 
-    public String utilise(Joueur joueur, Joueur joueurAdvesaire) {
+    public String utiliseJoueur(Joueur joueur, Joueur joueurAdvesaire) {
         Scanner saisie = new Scanner(System.in);
         int choixPokemon = -1;
         do {
@@ -27,6 +28,22 @@ public class Kamikaze extends Pouvoir {
 
         Pokemon pokeChoix = joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon];
         pokeChoix.setVie(0);
+        joueurAdvesaire.getMonTerrain().retirerPokemon(pokeChoix, joueurAdvesaire.getMaDefausse());
+
+        return pokeChoix.getNom() + " a été tué !\n";
+    }
+
+    public String utiliseBot(Joueur joueur, Joueur joueurAdvesaire) {
+        Random rnd = new Random();
+        int choixPokemon = -1;
+        do {
+            choixPokemon = rnd.nextInt(3);
+        }
+        while (joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon] == null);
+
+        Pokemon pokeChoix = joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon];
+        pokeChoix.setVie(0);
+        joueurAdvesaire.getMonTerrain().retirerPokemon(pokeChoix, joueurAdvesaire.getMaDefausse());
 
         return pokeChoix.getNom() + " a été tué !\n";
     }
