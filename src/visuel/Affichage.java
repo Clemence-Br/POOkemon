@@ -12,32 +12,63 @@ public class Affichage {
         String[] vies = new String[3];
         String[] affinites = new String[3];
         String[] noms = new String[3];
+        String[] resistance = new String[3];
+        String[] pouvoirs = new String[3];
+        String[] barre = new String[3];
+        String[] cote = new String[3];
 
         for (int i = 0; i < 3; i++) {
-            if (i < terrain.getTerrain().length && terrain.getTerrain()[i] != null){
-                attaques[i] = String.valueOf(terrain.getTerrain()[i].getAttaque());
-                vies[i] = terrain.getTerrain()[i].getVie() + "/" + terrain.getTerrain()[i].getVieMax();
-                affinites[i] = String.valueOf(terrain.getTerrain()[i].getType());
+            if (terrain.getTerrain()[i] != null){
+                attaques[i] = "Attaque: " + terrain.getTerrain()[i].getAttaque();
+                vies[i] = "Vie: " + terrain.getTerrain()[i].getVie() + "/" + terrain.getTerrain()[i].getVieMax();
+                affinites[i] = "Affinite: " + terrain.getTerrain()[i].getType();
                 noms[i] = terrain.getTerrain()[i].getNom();
-            } else {
-                attaques[i] = " /";
-                vies[i] = " /";
-                affinites[i] = " /";
-                noms[i] = " ";
+                barre[i] = "*--------------------*";
+                cote[i] = "|";
+
+                if(terrain.getTerrain()[i].getResistance() == 0){
+                    resistance[i] = "";
+                }
+                else{
+                    resistance[i] = "Resistance: " + terrain.getTerrain()[i].getResistance();
+                }
+
+                if(terrain.getTerrain()[i].getPouvoir() == null){
+                    pouvoirs[i] = "";
+                }
+                else{
+                    pouvoirs[i] = "Pouvoir: " + terrain.getTerrain()[i].getPouvoir().getNom();
+                }
+            }
+            else{
+                attaques[i] = "                  ";
+                vies[i] = "                  ";
+                affinites[i] = "                  ";
+                noms[i] = "                 ";
+                resistance[i] = "";
+                pouvoirs[i] = "";
+                barre[i] = "";
+                cote[i] = "";
             }
         }
 
         String result = String.format(
-                "*--------------------*    *--------------------*    *--------------------*\n" +
-                "| Attaque: %-10s|    | Attaque: %-10s|    | Attaque: %-10s|\n" +
-                "| Vie: %-14s|    | Vie: %-14s|    | Vie: %-14s|\n" +
-                "| Affinite: %-9s|    | Affinite: %-9s|    | Affinite: %-9s|\n" +
-                "|   %-17s|    |   %-17s|    |   %-17s|\n" +
-                "*--------------------*    *--------------------*    *--------------------*\n",
-                attaques[0], attaques[1], attaques[2],
-                vies[0], vies[1], vies[2],
-                affinites[0], affinites[1], affinites[2],
-                noms[0], noms[1], noms[2]
+                "%s    %s    %s\n" +
+                "%s %-18s %s    %s %-18s %s    %s %-18s %s\n" +
+                "%s %-18s %s    %s %-18s %s    %s %-18s %s\n" +
+                "%s %-18s %s    %s %-18s %s    %s %-18s %s\n" +
+                "%s %-18s %s    %s %-18s %s    %s %-18s %s\n" +
+                "%s %-18s %s    %s %-18s %s    %s %-18s %s\n" +
+                "%s  %-17s %s    %s  %-17s %s    %s  %-17s %s\n" +
+                "%s    %s    %s\n",
+                barre[0], barre[1], barre[2],
+                cote[0],attaques[0], cote[0], cote[1],  attaques[1], cote[1], cote[2], attaques[2], cote[2],
+                cote[0],vies[0], cote[0], cote[1],  vies[1], cote[1], cote[2], vies[2], cote[2],
+                cote[0],affinites[0], cote[0], cote[1],  affinites[1], cote[1], cote[2], affinites[2], cote[2],
+                cote[0],noms[0], cote[0], cote[1],  noms[1], cote[1],  cote[2], noms[2], cote[2],
+                cote[0],resistance[0], cote[0], cote[1],  resistance[1], cote[1], cote[2], resistance[2], cote[2],
+                cote[0],pouvoirs[0], cote[0], cote[1], pouvoirs[1], cote[1], cote[2], pouvoirs[2], cote[2],
+                barre[0], barre[1], barre[2]
         );
         System.out.print(result);
     }
@@ -54,7 +85,14 @@ public class Affichage {
     public static void afficherMain(Main main){
         String result = "En main :\n";
         for(Pokemon poke : main.getMain()){
-            result += "- " + poke.getNom() + ", " + poke.getType() + ", Vie: " + poke.getVieMax() + ", Attaque: " + poke.getAttaque() + "\n";
+            result += "- " + poke.getNom() + ", " + poke.getType() + ", Vie: " + poke.getVieMax() + ", Attaque: " + poke.getAttaque();
+            if(poke.getResistance() != 0){
+                result += ", Resistance: " + poke.getResistance();
+            }
+            else if(poke.getPouvoir() != null){
+                result += ", Pouvoir: " + poke.getPouvoir().getNom();
+            }
+            result += "\n";
         }
 
         System.out.println(result);
