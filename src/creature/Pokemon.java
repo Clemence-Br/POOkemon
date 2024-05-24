@@ -133,12 +133,13 @@ public class Pokemon {
         m_resistance += ajout;
     }
 
-    public void utilisePouvoir(Joueur joueur, Joueur joueurAdversaire, boolean isBot) {
-        
+    public String utilisePouvoir(Joueur joueur, Joueur joueurAdversaire, boolean isBot) {
+        String result = "";
+
         if (isBot) {
-            m_pouvoir.utiliseBot(joueur, joueurAdversaire);
+            result += m_pouvoir.utiliseBot(joueur, joueurAdversaire) + "\n";
         } else {
-            m_pouvoir.utiliseJoueur(joueur, joueurAdversaire);
+            result += m_pouvoir.utiliseJoueur(joueur, joueurAdversaire) + "\n";
         }
 
         if(m_pouvoir.getUnique()) {
@@ -147,8 +148,11 @@ public class Pokemon {
 
         if(m_pouvoir.getNom() == "Kamikaze") {
             this.setVie(0);
+            result += this.getNom() + " c'est suicidé\n";
             joueur.getMonTerrain().retirerPokemon(this, joueur.getMaDefausse());
         }
+
+        return result;
     }
 
     public boolean takeDmg(int dmg){

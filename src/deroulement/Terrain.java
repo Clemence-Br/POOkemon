@@ -4,16 +4,23 @@ import java.util.Arrays;
 
 import carte.Defausse;
 import creature.Pokemon;
+import player.Joueur;
 
 public class Terrain {
     private Pokemon[] m_terrain;
+    private Joueur m_appartient;
 
-    public Terrain(){
+    public Terrain(Joueur joueur){
         m_terrain = new Pokemon[3];
+        m_appartient = joueur;
     }
 
     public Pokemon[] getTerrain(){
         return m_terrain;//Arrays.copyOf(m_terrain, m_terrain.length);
+    }
+
+    public Joueur getJoueur() {
+        return m_appartient;
     }
 
     public boolean caseLibre(int i){

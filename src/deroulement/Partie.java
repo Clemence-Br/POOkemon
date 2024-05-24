@@ -20,10 +20,18 @@ public class Partie {
         Random r = new Random();
         int n = r.nextInt(2);
 
-        m_joueur = new Joueur(n);
-        m_bot = new Bot(n == 0 ? 1 : 0);
+        m_joueur = new Joueur(n, this);
+        m_bot = new Bot(n == 0 ? 1 : 0, this);
         m_joueurAct = n == 0 ? m_joueur : m_bot;
         m_tour = 0;
+    }
+
+    public Joueur getJoueur() {
+        return m_joueur;
+    }
+
+    public Joueur getBot() {
+        return m_bot;
     }
 
     private void joueurSuivant(){

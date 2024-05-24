@@ -7,12 +7,13 @@ import java.util.Random;
 import carte.Defausse;
 import creature.Pokemon;
 import creature.Type;
+import deroulement.Partie;
 import deroulement.Terrain;
 
 public class Bot extends Joueur {
 
-    public Bot(int numJoueur){
-        super(numJoueur);
+    public Bot(int numJoueur, Partie partie){
+        super(numJoueur, partie);
         m_nom = "Bot";
     }
 
@@ -24,15 +25,22 @@ public class Bot extends Joueur {
         }
     }
 
-    public String attaque(Terrain adversaire, Defausse defausseAdverse){
+    public String attaque(Terrain terrainAdversaire, Defausse defausseAdverse){
         String attaquesBot = "";
         for (Pokemon pokemonBot : super.m_terrain.getTerrain()) {
+
+            // Stratégie d'utilisation des pouvoirs
+            if(new Random().nextInt(2) == 0 && pokemonBot.getPouvoir() != null) {
+                attaquesBot += pokemonBot.utilisePouvoir(this, terrainAdversaire.getJoueur(), true) + "\n";
+            }
+
+            // Stratégie d'attaque du bot
             if(pokemonBot == null){
                 continue;
             }
             ArrayList<Pokemon> pokemonPossible = new ArrayList<>();
             
-            for (Pokemon pokemonAdversaire : adversaire.getTerrain()) {
+            for (Pokemon pokemonAdversaire : terrainAdversaire.getTerrain()) {
                 if(pokemonAdversaire != null && Type.affinite(pokemonBot.getType(), pokemonAdversaire.getType()) == 2) {
                     pokemonPossible.add(pokemonAdversaire);
                 }
@@ -40,11 +48,11 @@ public class Bot extends Joueur {
 
             if(pokemonPossible.size() == 1) {
                 attaquesBot += pokemonBot.getNom() + " inflige " + pokemonBot.attaque(pokemonPossible.get(0)) + "pv à " + pokemonPossible.get(0).getNom() + "\n";
-                adversaire.retirerPokemon(pokemonPossible.get(0), defausseAdverse);
+                terrainAdversaire.retirerPokemon(pokemonPossible.get(0), defausseAdverse);
                 continue;
             }
 
-            pokemonPossible = pokemonPossible.size() == 0 ? new ArrayList<>(Arrays.asList(adversaire.getTerrain())) : pokemonPossible;
+            pokemonPossible = pokemonPossible.size() == 0 ? new ArrayList<>(Arrays.asList(terrainAdversaire.getTerrain())) : pokemonPossible;
 
             ArrayList<Pokemon> pokeMinHealth = new ArrayList<>();
             int minHealth = Pokemon.getMinVie(pokemonPossible);
@@ -56,7 +64,7 @@ public class Bot extends Joueur {
 
             if(pokeMinHealth.size() == 1) {
                 attaquesBot += pokemonBot.getNom() + " inflige " + pokemonBot.attaque(pokeMinHealth.get(0)) + "pv à " + pokeMinHealth.get(0).getNom() + "\n";
-                adversaire.retirerPokemon(pokeMinHealth.get(0), defausseAdverse);
+                terrainAdversaire.retirerPokemon(pokeMinHealth.get(0), defausseAdverse);
                 continue;
             }
 
@@ -64,7 +72,7 @@ public class Bot extends Joueur {
             int rndNumber = rnd.nextInt(pokeMinHealth.size());
             Pokemon pokeAattaquer = pokeMinHealth.get(rndNumber);
             attaquesBot += pokemonBot.getNom() + " inflige " + pokemonBot.attaque(pokeAattaquer) + "pv à " + pokeMinHealth.get(rndNumber).getNom() + "\n";
-            adversaire.retirerPokemon(pokeAattaquer, defausseAdverse);
+            terrainAdversaire.retirerPokemon(pokeAattaquer, defausseAdverse);
         }
         return attaquesBot;
     }

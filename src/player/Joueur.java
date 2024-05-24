@@ -4,6 +4,7 @@ import carte.Deck;
 import carte.Defausse;
 import carte.Main;
 import creature.Pokemon;
+import deroulement.Partie;
 import deroulement.Terrain;
 import visuel.Affichage;
 
@@ -13,8 +14,9 @@ public class Joueur {
     protected Main m_main;
     protected Terrain m_terrain;
     protected Defausse m_defausse;
+    protected Partie m_appartient;
 
-    public Joueur(int numJoueur){
+    public Joueur(int numJoueur, Partie partie){
         if(numJoueur != 0 && numJoueur != 1){
             throw new IllegalArgumentException("numJoueur doit valoir 0 ou 1");
         }
@@ -26,8 +28,9 @@ public class Joueur {
         }
         m_main = new Main(firstCards);
         m_defausse = new Defausse();
-        m_terrain = new Terrain();
+        m_terrain = new Terrain(this);
         m_nom = "Joueur";
+        m_appartient = partie;
     }
 
     public void pioche(){
@@ -55,6 +58,10 @@ public class Joueur {
 
     public void attaque(Pokemon monPoke, Pokemon other){
         monPoke.attaque(other);
+    }
+
+    public String pouvoir(Pokemon monPoke){
+        return monPoke.utilisePouvoir(this, m_appartient.getBot(), false);
     }
 
     public boolean gameOver(){
