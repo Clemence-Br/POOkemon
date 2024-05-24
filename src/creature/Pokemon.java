@@ -128,8 +128,13 @@ public class Pokemon {
         m_resistance += ajout;
     }
 
-    public void utilisePouvoir(Joueur joueur, Joueur joueurAdversaire) {
-        m_pouvoir.utilise(joueur, joueurAdversaire);
+    public void utilisePouvoir(Joueur joueur, Joueur joueurAdversaire, boolean isBot) {
+        
+        if (isBot) {
+            m_pouvoir.utiliseBot(joueur, joueurAdversaire);
+        } else {
+            m_pouvoir.utiliseJoueur(joueur, joueurAdversaire);
+        }
 
         if(m_pouvoir.getUnique()) {
             m_pouvoir = null;
@@ -176,19 +181,17 @@ public class Pokemon {
         // 0 = resistance
         if(Type.affinite(m_type,other.m_type) == 0){
             dmg = m_attaque - 10;
-            other.takeDmg(dmg);
         }
 
         // 1 = neutre
         else if(Type.affinite(m_type,other.m_type) == 1){
             dmg = m_attaque;
-            other.takeDmg(dmg);
         }
         // 2 = faiblesse
         else if(Type.affinite(m_type,other.m_type) == 2){
             dmg = m_attaque + 10;
-            other.takeDmg(dmg);
         }
+        other.takeDmg(dmg - other.getResistance());
         return dmg;
     }
 

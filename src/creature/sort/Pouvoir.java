@@ -25,5 +25,6 @@ public abstract class Pouvoir {
         return m_unique;
     }
 
-    public abstract String utilise(Joueur joueur, Joueur joueurAdversaire);
+    public abstract String utiliseJoueur(Joueur joueur, Joueur joueurAdversaire);
+    public abstract String utiliseBot(Joueur joueur, Joueur joueurAdversaire);
 }

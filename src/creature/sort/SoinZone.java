@@ -10,7 +10,7 @@ public class SoinZone extends Pouvoir {
     
     }
 
-    public String utilise(Joueur joueur, Joueur joueurAdvesaire) {
+    public String utiliseJoueur(Joueur joueur, Joueur joueurAdvesaire) {
 
         String result = "";
         for (Pokemon poke : joueur.getMonTerrain().getTerrain()) {
@@ -18,5 +18,9 @@ public class SoinZone extends Pouvoir {
             result += poke.getNom() + " a été soigné de 10 points de vie !\n";
         }
         return result;
+    }
+
+    public String utiliseBot(Joueur joueur, Joueur joueurAdvesaire) {
+        return utiliseJoueur(joueur, joueurAdvesaire);
     }
 }
