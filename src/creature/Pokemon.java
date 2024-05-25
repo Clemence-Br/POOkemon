@@ -137,14 +137,14 @@ public class Pokemon {
             result += m_pouvoir.utiliseJoueur(joueur, joueurAdversaire) + "\n";
         }
 
-        if(m_pouvoir.getUnique()) {
-            m_pouvoir = null;
-        }
-
         if(m_pouvoir.getNom() == "Kamikaze") {
             this.setVie(0);
             result += this.getNom() + " c'est suicidé\n";
             joueur.getMonTerrain().retirerPokemon(this, joueur.getMaDefausse());
+        }
+
+        if(m_pouvoir.getUnique()) {
+            m_pouvoir = null;
         }
 
         return result;

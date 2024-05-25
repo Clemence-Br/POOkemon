@@ -23,7 +23,7 @@ public class Affichage {
                 vies[i] = "Vie: " + terrain.getTerrain()[i].getVie() + "/" + terrain.getTerrain()[i].getVieMax();
                 affinites[i] = "Affinite: " + terrain.getTerrain()[i].getType();
                 noms[i] = terrain.getTerrain()[i].getNom();
-                barre[i] = "*--------------------*";
+                barre[i] = "*---------------------*";
                 cote[i] = "|";
 
                 if(terrain.getTerrain()[i].getResistance() == 0){
@@ -37,42 +37,49 @@ public class Affichage {
                     pouvoirs[i] = "";
                 }
                 else{
-                    pouvoirs[i] = "Pouvoir: " + terrain.getTerrain()[i].getPouvoir().getNom();
+                    pouvoirs[i] = terrain.getTerrain()[i].getPouvoir().getNom();
                 }
             }
             else{
-                attaques[i] = "                  ";
-                vies[i] = "                  ";
-                affinites[i] = "                  ";
-                noms[i] = "                 ";
-                resistance[i] = "";
-                pouvoirs[i] = "";
-                barre[i] = "";
-                cote[i] = "";
+                attaques[i] = "                    ";
+                vies[i] = "                    ";
+                affinites[i] = "                    ";
+                noms[i] = "                    ";
+                resistance[i] = "                    ";
+                pouvoirs[i] = "                    ";
+                barre[i] = "                        ";
+                cote[i] = " ";
             }
         }
 
         String result = String.format(
                 "%s    %s    %s\n" +
-                "%s %-18s %s    %s %-18s %s    %s %-18s %s\n" +
-                "%s %-18s %s    %s %-18s %s    %s %-18s %s\n" +
-                "%s %-18s %s    %s %-18s %s    %s %-18s %s\n" +
-                "%s %-18s %s    %s %-18s %s    %s %-18s %s\n" +
-                "%s %-18s %s    %s %-18s %s    %s %-18s %s\n" +
-                "%s  %-17s %s    %s  %-17s %s    %s  %-17s %s\n" +
+                "%s %-19s %s    %s %-19s %s    %s %-19s %s\n" +
+                "%s %-19s %s    %s %-19s %s    %s %-19s %s\n" +
+                "%s %-19s %s    %s %-19s %s    %s %-19s %s\n" +
+                "%s %-19s %s    %s %-19s %s    %s %-19s %s\n" +
+                "%s %-19s %s    %s %-19s %s    %s %-19s %s\n" +
+                "%s %-19s %s    %s %-19s %s    %s %-19s %s\n" +
                 "%s    %s    %s\n",
                 barre[0], barre[1], barre[2],
                 cote[0],attaques[0], cote[0], cote[1],  attaques[1], cote[1], cote[2], attaques[2], cote[2],
                 cote[0],vies[0], cote[0], cote[1],  vies[1], cote[1], cote[2], vies[2], cote[2],
                 cote[0],affinites[0], cote[0], cote[1],  affinites[1], cote[1], cote[2], affinites[2], cote[2],
-                cote[0],noms[0], cote[0], cote[1],  noms[1], cote[1],  cote[2], noms[2], cote[2],
+                cote[0],centrerTexte(noms[0]) + noms[0] + centrerTexte(noms[0]), cote[0], cote[1],centrerTexte(noms[1]) + noms[1] + centrerTexte(noms[1]), cote[1], cote[2],centrerTexte(noms[2]) + noms[2] + centrerTexte(noms[2]), cote[2],
                 cote[0],resistance[0], cote[0], cote[1],  resistance[1], cote[1], cote[2], resistance[2], cote[2],
-                cote[0],pouvoirs[0], cote[0], cote[1], pouvoirs[1], cote[1], cote[2], pouvoirs[2], cote[2],
+                cote[0],centrerTexte(pouvoirs[0]) + pouvoirs[0] + centrerTexte(pouvoirs[0]), cote[0], cote[1],centrerTexte(pouvoirs[1]) + pouvoirs[1] + centrerTexte(pouvoirs[1]), cote[1], cote[2],centrerTexte(pouvoirs[2]) + pouvoirs[2] + centrerTexte(pouvoirs[2]), cote[2],
                 barre[0], barre[1], barre[2]
         );
         System.out.print(result);
     }
 
+    private static String centrerTexte(String mot){
+        String espace = "";
+        for(int i = 0; i < (19 - mot.length()) / 2; i++){
+            espace += " ";
+        }
+        return espace;
+    }
 
     public static void afficherTour(int numTour, String nom){
         String result = "********************************************************************************\n" +
@@ -114,6 +121,10 @@ public class Affichage {
             result += "- " + main.getMain().get(i).getNom() + " : " + i + "\n";
         }
         System.out.println(result);
+    }
+
+    public static void afficherSiUtiliserPouvoir(Pokemon poke){
+        System.out.println("Voulez-vous utiliser le pouvoir de " + poke.getNom() + " ? (o/n) : ");
     }
 
     public static void afficherSiAttaquer(Pokemon poke){

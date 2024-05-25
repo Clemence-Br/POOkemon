@@ -62,7 +62,7 @@ public class Partie {
                         }
                         choix = saisie.nextInt();
                     }
-                    while (choix < 0 || choix > 4 || choix > m_joueur.getMaMain().getMain().size());
+                    while (choix < 0 || choix > m_joueur.getMaMain().getMain().size() - 1);
 
                     Pokemon pokemon = new Pokemon(m_joueur.getMaMain().getMain().get(choix));
                     m_joueur.posePokemon(i,pokemon);
@@ -73,8 +73,23 @@ public class Partie {
             if(!m_bot.getMonTerrain().estVide()){
                 for(int i = 0; i < getPokemonTerrain().length; i++){
                     if(getPokemonTerrain()[i] != null) {
+                        if(getPokemonTerrain()[i].getPouvoir() != null){
+                            Affichage.afficherSiUtiliserPouvoir(getPokemonTerrain()[i]);
+                            String choixPouvoir = "";
+
+                            do {
+                                choixPouvoir = saisie.next();
+                            }
+                            while (!choixPouvoir.equals("o") && !choixPouvoir.equals("n"));
+                            boolean pouvoir = !choixPouvoir.equals("o") ? false : true;
+                            if(pouvoir){
+                                m_joueur.pouvoir(getPokemonTerrain()[i]);
+                            }
+                        }
+
                         Affichage.afficherSiAttaquer(getPokemonTerrain()[i]);
                         String choixAttaque = "";
+
                         do {
                             choixAttaque = saisie.next();
                         }
@@ -101,7 +116,6 @@ public class Partie {
                     }
                 }
             }
-            saisie.close();
         }
         else{
             try {
@@ -120,7 +134,7 @@ public class Partie {
             reloadTerrain();
 
             // Attaque
-            if(!m_joueur.getMonTerrain().estVide()){
+            /*if(!m_joueur.getMonTerrain().estVide()){
                 try {
                     Thread.sleep(2000);
                 } catch (InterruptedException e) {
@@ -128,7 +142,7 @@ public class Partie {
                 }
                 Affichage.afficherAttaqueBot(m_bot.attaque(m_joueur.getMonTerrain(), m_joueur.getMaDefausse()));
                 reloadTerrain();
-            }
+            }*/
         }
     }
 
