@@ -208,9 +208,19 @@ public class Pokemon {
             throw new IllegalArgumentException("La liste de pokemon ne pas être vide ou null");
         }
 
-        int minHealth = pokemons.get(0).m_vie;
+        int minHealth;
+        if(pokemons.get(0) != null){
+            minHealth = pokemons.get(0).m_vie;
+        }
+        else if (pokemons.get(0) == null && pokemons.get(1) != null) {
+            minHealth = pokemons.get(1).m_vie;
+        }
+        else{
+            minHealth = pokemons.get(2).m_vie;
+        }
+
         for (Pokemon pokemon : pokemons) {
-            if (pokemon.m_vie < minHealth) {
+            if (pokemon != null && pokemon.m_vie < minHealth) {
                 minHealth = pokemon.m_vie;
             }
         }

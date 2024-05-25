@@ -134,7 +134,7 @@ public class Partie {
             reloadTerrain();
 
             // Attaque
-            /*if(!m_joueur.getMonTerrain().estVide()){
+            if(!m_joueur.getMonTerrain().estVide()){
                 try {
                     Thread.sleep(2000);
                 } catch (InterruptedException e) {
@@ -142,7 +142,7 @@ public class Partie {
                 }
                 Affichage.afficherAttaqueBot(m_bot.attaque(m_joueur.getMonTerrain(), m_joueur.getMaDefausse()));
                 reloadTerrain();
-            }*/
+            }
         }
     }
 
