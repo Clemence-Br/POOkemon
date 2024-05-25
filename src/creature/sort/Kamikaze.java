@@ -9,7 +9,7 @@ import player.Joueur;
 public class Kamikaze extends Pouvoir {
     
     public Kamikaze() {
-        super("Kamikaze", "le Pokémon choisi un Pokémon du camp adverse. Les deux Pokémons sont alors éliminés.", true);
+        super("Kamikaze", "Le Pokémon choisi un Pokémon du camp adverse. Les deux Pokémons sont alors éliminés.", true);
     }
 
     public String utiliseJoueur(Joueur joueur, Joueur joueurAdvesaire) {
@@ -24,7 +24,6 @@ public class Kamikaze extends Pouvoir {
             choixPokemon = saisie.nextInt();
         }
         while (choixPokemon < 0 || choixPokemon > 2 || joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon] == null);
-        saisie.close();
 
         Pokemon pokeChoix = joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon];
         pokeChoix.setVie(0);

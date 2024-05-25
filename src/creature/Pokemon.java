@@ -78,7 +78,7 @@ public class Pokemon {
         Type type = Type.values()[new Random().nextInt(4)];
 
         Pouvoir pouvoir = null;
-        if(new Random().nextInt(2) == 1 && !powerList.isEmpty()) {
+        if(new Random().nextInt(5) == 1 && !powerList.isEmpty()) {
             int nb = new Random().nextInt(powerList.size());
             pouvoir = powerList.remove(nb);
         }
@@ -195,7 +195,7 @@ public class Pokemon {
         else if(Type.affinite(m_type,other.m_type) == 2){
             dmg = m_attaque + 10;
         }
-        other.takeDmg(dmg - other.getResistance());
+        other.takeDmg(dmg);
         return dmg;
     }
 

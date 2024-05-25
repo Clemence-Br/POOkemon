@@ -27,7 +27,6 @@ public class Ether extends Pouvoir{
             choix = saisie.nextInt();
         }
         while (choix < 0 || choix > 2 || joueur.getMonTerrain().getTerrain()[choix] == null);
-        saisie.close();
 
         Pokemon poke = joueur.getMonTerrain().getTerrain()[choix];
         poke.setType(Type.ETHER);

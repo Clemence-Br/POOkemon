@@ -69,9 +69,10 @@ public class Partie {
                     reloadTerrain();
                 }
             }
-            //Attaque
+
             if(!m_bot.getMonTerrain().estVide()){
                 for(int i = 0; i < getPokemonTerrain().length; i++){
+                    // Pouvoir
                     if(getPokemonTerrain()[i] != null) {
                         if(getPokemonTerrain()[i].getPouvoir() != null){
                             Affichage.afficherSiUtiliserPouvoir(getPokemonTerrain()[i]);
@@ -83,35 +84,39 @@ public class Partie {
                             while (!choixPouvoir.equals("o") && !choixPouvoir.equals("n"));
                             boolean pouvoir = !choixPouvoir.equals("o") ? false : true;
                             if(pouvoir){
-                                m_joueur.pouvoir(getPokemonTerrain()[i]);
+                                System.out.println(m_joueur.pouvoir(getPokemonTerrain()[i]));
                             }
-                        }
-
-                        Affichage.afficherSiAttaquer(getPokemonTerrain()[i]);
-                        String choixAttaque = "";
-
-                        do {
-                            choixAttaque = saisie.next();
-                        }
-                        while (!choixAttaque.equals("o") && !choixAttaque.equals("n"));
-                        boolean attaque = !choixAttaque.equals("o") ? false : true;
-
-                        if (attaque) {
-                            int choixPokemon = -1;
-                            do {
-                                Affichage.afficherQuiAttaquer(m_bot.getMonTerrain());
-                                while (!saisie.hasNextInt()) {
-                                    Affichage.afficherQuiAttaquer(m_bot.getMonTerrain());
-                                    saisie.next();
-                                }
-                                choixPokemon = saisie.nextInt();
-                            }
-                            while (choixPokemon < 0 || choixPokemon > 2 || m_bot.getMonTerrain().getTerrain()[choixPokemon] == null);
-
-                            Pokemon otherPoke = m_bot.getMonTerrain().getTerrain()[choixPokemon];
-                            m_joueur.attaque(getPokemonTerrain()[i], otherPoke);
-                            m_bot.getMonTerrain().retirerPokemon(otherPoke, m_bot.getMaDefausse());
                             reloadTerrain();
+                        }
+
+                        //Attaque
+                        if(getPokemonTerrain()[i] != null){
+                            Affichage.afficherSiAttaquer(getPokemonTerrain()[i]);
+                            String choixAttaque = "";
+
+                            do {
+                                choixAttaque = saisie.next();
+                            }
+                            while (!choixAttaque.equals("o") && !choixAttaque.equals("n"));
+                            boolean attaque = !choixAttaque.equals("o") ? false : true;
+
+                            if (attaque) {
+                                int choixPokemon = -1;
+                                do {
+                                    Affichage.afficherQuiAttaquer(m_bot.getMonTerrain());
+                                    while (!saisie.hasNextInt()) {
+                                        Affichage.afficherQuiAttaquer(m_bot.getMonTerrain());
+                                        saisie.next();
+                                    }
+                                    choixPokemon = saisie.nextInt();
+                                }
+                                while (choixPokemon < 0 || choixPokemon > 2 || m_bot.getMonTerrain().getTerrain()[choixPokemon] == null);
+
+                                Pokemon otherPoke = m_bot.getMonTerrain().getTerrain()[choixPokemon];
+                                m_joueur.attaque(getPokemonTerrain()[i], otherPoke);
+                                m_bot.getMonTerrain().retirerPokemon(otherPoke, m_bot.getMaDefausse());
+                                reloadTerrain();
+                            }
                         }
                     }
                 }

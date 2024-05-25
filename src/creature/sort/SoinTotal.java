@@ -9,7 +9,7 @@ import player.Joueur;
 public class SoinTotal extends Pouvoir {
     
     public SoinTotal() {
-        super("Soin Total", "le Pokémon choisit un Pokémon de son camp (éventuellement lui-même). Celui-ci regagne toute sa vie.", true);
+        super("Soin Total", "Le Pokémon choisit un Pokémon de son camp (éventuellement lui-même). Celui-ci regagne toute sa vie.", true);
     }
 
     public String utiliseJoueur(Joueur joueur, Joueur joueurAdvesaire) {
@@ -24,7 +24,6 @@ public class SoinTotal extends Pouvoir {
             choixPokemon = saisie.nextInt();
         }
         while (choixPokemon < 0 || choixPokemon > 2 || joueur.getMonTerrain().getTerrain()[choixPokemon] == null);
-        saisie.close();
 
         Pokemon pokeChoix = joueur.getMonTerrain().getTerrain()[choixPokemon];
         int vie = pokeChoix.getVieMax() - pokeChoix.getVie();

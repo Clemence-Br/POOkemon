@@ -18,18 +18,17 @@ public class FerveurGuerriere extends Pouvoir{
         int choix = -1;
         do {
             System.out.println("Sur quel pokémon voulez-vous appliquer cet effet ?");
-            System.out.println("Veuillez choisir saisir un nombre entre 0 et 2");
+            System.out.println("Veuillez saisir un nombre entre 0 et 2");
             while (!saisie.hasNextInt()) {
                 saisie.next();
             }
             choix = saisie.nextInt();
         }
         while (choix < 0 || choix > 2 || joueur.getMonTerrain().getTerrain()[choix] == null);
-        saisie.close();
         
         Pokemon poke = joueur.getMonTerrain().getTerrain()[choix];
         poke.setAttaque(10);
-        return poke.getNom() + "inflige maintenant 10 dégàts supplémentaires !\n";
+        return poke.getNom() + " inflige maintenant 10 dégàts supplémentaires !\n";
     }
 
     public String utiliseBot(Joueur joueur, Joueur joueurAdversaire){
@@ -42,6 +41,6 @@ public class FerveurGuerriere extends Pouvoir{
         
         Pokemon poke = joueur.getMonTerrain().getTerrain()[choix];
         poke.setAttaque(10);
-        return poke.getNom() + "inflige maintenant 10 dégàts supplémentaires !\n";
+        return poke.getNom() + " inflige maintenant 10 dégàts supplémentaires !\n";
     }
 }

@@ -26,7 +26,6 @@ public class Plomb extends Pouvoir{
             choix = saisie.nextInt();
         }
         while (choix < 0 || choix > 2 || joueurAdversaire.getMonTerrain().getTerrain()[choix] == null);
-        saisie.close();
 
         Pokemon poke = joueurAdversaire.getMonTerrain().getTerrain()[choix];
         poke.setType(Type.PLOMB);

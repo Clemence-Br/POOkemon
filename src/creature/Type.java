@@ -36,9 +36,9 @@ public enum Type {
                 else if(defType == FEU) return 0;
                 else return 1;
             case ETHER:
-                return 0;
-            case PLOMB:
                 return 2;
+            case PLOMB:
+                return 0;
             default:
                 return -1; // Cas impossible
         }
