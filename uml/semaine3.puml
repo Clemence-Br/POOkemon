@@ -13,6 +13,7 @@ package creature
         - m_resistance : int
         - m_pouvoir : Pouvoir
         - {static} m_nomPossible : String[100]
+        - {static} powerList : ArrayList<Pouvoir>
 
         - "Create" Pokemon(vie: Integer, attaque: Integer, nom: String, type: Type)
         - "Create" Pokemon(otherPok: Pokemon)
@@ -23,11 +24,12 @@ package creature
         + getNom(): String
         + getType(): Type
         + getResistance(): Integer
+        + getPouvoir(): Pouvoir
         + setVie(vie: Integer)
         + setAttaque(ajout: Integer)
         + setType(type: Type)
         + setResistance(ajout: Integer)
-        + utilisePouvoir(joueur: Pouvoir, joueurAdversaire)
+        + utilisePouvoir(joueur: Joueur, joueurAdversaire: Joueur, isBot: Boolean): String
         + takeDmg(dmg: Integer): Boolean
         + soin(vie: Integer): Boolean
         + attaque(other: Pokemon): Integer
@@ -160,6 +162,7 @@ package player
         + pioche()
         + posePokemon(indice: Integer, poke: Pokemon)
         + attaque(monPoke: Pokemon, other: Pokemon)
+        + pouvoir(Pokemon monPoke): String
         + gameOver(): Boolean
         + getMonTerrain(): Terrain
         + getMaMain(): Main
@@ -184,6 +187,7 @@ package deroulement
 
         + "Create" Terrain()
         + getTerrain(): Pokemon[]
+        + getJoueur(): Joueur
         + caseLibre(i: Integer): Boolean
         + retirerPokemon(poke: Pokemon, defausse: Defausse)
         + placerPokemon(i: Integer, poke: Pokemon)
@@ -196,6 +200,8 @@ package deroulement
         - m_tour: Integer
 
         + "Create" Partie()
+        + getJoueur(): Joueur
+        + getBot(): Joueur
         - joueurSuivant()
         - getPokemonTerrain(): Pokemon[]
         - tourJoueur()
@@ -209,11 +215,13 @@ package visuel
     class Affichage
     {
         + {static} afficherTerrain(terrain: Terrain)
+        - {static} centrerTexte(mot: String): String
         + {static} afficherTour(numTour: Integer, nom: String)
         + {static} afficherMain(main: Main)
         + {static} afficherPioche(deck: Deck)
         + {static} afficherDefausse(defausse: Defausse)
         + {static} afficherQuiPoser(main: Main)
+        + {static} afficherSiUtiliserPouvoir(poke: Pokemon)
         + {static} afficherSiAttaquer(poke: Pokemon)
         + {static} afficherQuiAttaquer(terrain: Terrain)
         + {static} afficherAttaqueBot(tab: ArrayList<RecapDegat>)
@@ -223,14 +231,14 @@ package visuel
     }
 }
 
-Necromancie --|> Pouvoir
-Manipulation --|> Pouvoir
-Resistance --|> Pouvoir
+Ether --|> Pouvoir
 FerveurGuerriere --|> Pouvoir
-Peur --|> Pouvoir
-Berserk --|> Pouvoir
-SoinTotal --|> Pouvoir
 Kamikaze --|> Pouvoir
+Peur --|> Pouvoir
+Plomb --|> Pouvoir
+Resistance --|> Pouvoir
+SoinTotal --|> Pouvoir
+SoinZone --|> Pouvoir
 
 Type ..> Type : uses \t\t
 Pokemon "*" *---> "1\n~m_type" Type : est de type\t\t >
@@ -239,11 +247,14 @@ Deck "*" o---> "*\n-m_deck" Pokemon : a en reserve\t\t >
 Main "*" o---> "*\n-m_main" Pokemon : a en main\t\t >
 Defausse "*" o---> "*\n-m_defausse" Pokemon : a en defausse\t\t >
 
+Terrain "*" *---> "1\n -m_appartient" Joueur : appartient à\t\t >
+
 Joueur ..> Pokemon : uses \t\t
 Joueur "*" *---> "1\n #m_deck" Deck : possede\t\t >
 Joueur "*" *---> "1\n #m_main" Main : possede\t\t >
 Joueur "*" *---> "1\n #m_defausse" Defausse : possede\t\t >
 Joueur "*" *---> "1\n #m_terrain" Terrain : possede\t\t >
+Joueur "*" *---> "1\n #m_appartient" Partie : appartient à\t\t >
 
 Partie ..> Affichage : uses \t\t
 Partie "*" *---> "1\n -m_joueur" Joueur : possede\t\t >
