@@ -1,7 +1,5 @@
 package deroulement;
 
-import java.util.Arrays;
-
 import carte.Defausse;
 import creature.Pokemon;
 import player.Joueur;

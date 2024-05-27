@@ -9,7 +9,6 @@ import static org.junit.Assert.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 public class JoueurTest {
 
@@ -17,7 +16,7 @@ public class JoueurTest {
     @Test
     public void test_joueurConstructeur_when_j1()
     {
-        Joueur joueur = new Joueur(0);
+        Joueur joueur = new Joueur(0, null);
         assertEquals(15, joueur.m_deck.getNbCartesDeck());
         assertEquals(5, joueur.m_main.getNbCartesMain());
         assertNotNull(joueur.m_defausse);
@@ -27,7 +26,7 @@ public class JoueurTest {
     @Test
     public void test_joueurConstructeur_when_j2()
     {
-        Joueur joueur = new Joueur(1);
+        Joueur joueur = new Joueur(1, null);
         assertEquals(16, joueur.m_deck.getNbCartesDeck());
         assertEquals(5, joueur.m_main.getNbCartesMain());
         assertNotNull(joueur.m_defausse);
@@ -38,7 +37,7 @@ public class JoueurTest {
     public void test_joueurConstructeur_when_IllegalNumJoueur()
     {
         assertThrows(IllegalArgumentException.class, () -> {
-            Joueur joueur = new Joueur(5);
+            Joueur joueur = new Joueur(5, null);
         });
     }
 
@@ -46,7 +45,7 @@ public class JoueurTest {
     @Test
     public void test_jouerPioche()
     {
-        Joueur joueur = new Joueur(0);
+        Joueur joueur = new Joueur(0, null);
         joueur.m_main.retirerCarte(joueur.m_main.getLeftCard());
         joueur.m_main.retirerCarte(joueur.m_main.getLeftCard());
         assertEquals(3, joueur.m_main.getNbCartesMain());
@@ -57,7 +56,7 @@ public class JoueurTest {
     @Test
     public void test_jouerPioche_when_mainPlein()
     {
-        Joueur joueur = new Joueur(0);
+        Joueur joueur = new Joueur(0, null);
         assertEquals(5, joueur.m_main.getNbCartesMain());
         joueur.pioche();
         assertEquals(5, joueur.m_main.getNbCartesMain());
@@ -67,7 +66,7 @@ public class JoueurTest {
     @Test
     public void test_jouerPosePokemon()
     {
-        Joueur joueur = new Joueur(0);
+        Joueur joueur = new Joueur(0, null);
         ArrayList<Pokemon> tabPokemons = joueur.m_main.getMain();
         assertEquals(5, joueur.m_main.getNbCartesMain());
         joueur.posePokemon(0, joueur.m_main.getLeftCard());
@@ -79,7 +78,7 @@ public class JoueurTest {
     @Test
     public void test_jouerPosePokemon_when_pokeNull()
     {
-        Joueur joueur = new Joueur(0);
+        Joueur joueur = new Joueur(0, null);
         assertThrows(NullPointerException.class, () -> {
             joueur.posePokemon(0, null);
         });
@@ -88,28 +87,28 @@ public class JoueurTest {
     @Test
     public void test_jouerPosePokemon_when_indiceInf0()
     {
-        Joueur joueur = new Joueur(0);
+        Joueur joueur = new Joueur(0, null);
         assertThrows(IllegalArgumentException.class, () -> {
-            joueur.posePokemon(-5, new Pokemon(120, 100, "Salamèche", Type.FEU));
+            joueur.posePokemon(-5, new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
         });
     }
 
     @Test
     public void test_jouerPosePokemon_when_indiceSup5()
     {
-        Joueur joueur = new Joueur(0);
+        Joueur joueur = new Joueur(0, null);
         assertThrows(IllegalArgumentException.class, () -> {
-            joueur.posePokemon(5, new Pokemon(120, 100, "Salamèche", Type.FEU));
+            joueur.posePokemon(5, new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
         });
     }
 
     @Test
     public void test_jouerPosePokemon_when_caseNotLibre()
     {
-        Joueur joueur = new Joueur(0);
-        joueur.m_terrain.placerPokemon(0, new Pokemon(120, 100, "Salamèche", Type.FEU));
+        Joueur joueur = new Joueur(0, null);
+        joueur.m_terrain.placerPokemon(0, new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
         assertThrows(IllegalArgumentException.class, () -> {
-            joueur.posePokemon(0, new Pokemon(120, 100, "Carapuce", Type.EAU));
+            joueur.posePokemon(0, new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0));
         });
     }
 
@@ -117,7 +116,7 @@ public class JoueurTest {
     @Test
     public void test_jouerGameOver_when_deckNotVide()
     {
-        Joueur joueur = new Joueur(0);
+        Joueur joueur = new Joueur(0, null);
 
         for (int i = 0; i < 5; i++) {
             joueur.m_main.retirerCarte(joueur.m_main.getLeftCard());
@@ -133,7 +132,7 @@ public class JoueurTest {
     @Test
     public void test_jouerGameOver_when_mainNotVide()
     {
-        Joueur joueur = new Joueur(0);
+        Joueur joueur = new Joueur(0, null);
 
         int nbCarte = joueur.m_deck.getNbCartesDeck();
         for (int i = 0; i < nbCarte; i++) {
@@ -150,7 +149,7 @@ public class JoueurTest {
     @Test
     public void test_jouerGameOver_when_terrainNotVide()
     {
-        Joueur joueur = new Joueur(0);
+        Joueur joueur = new Joueur(0, null);
 
         for (int i = 0; i < 5; i++) {
             joueur.m_main.retirerCarte(joueur.m_main.getLeftCard());
@@ -172,7 +171,7 @@ public class JoueurTest {
     @Test
     public void test_jouerGameOver_when_Vide()
     {
-        Joueur joueur = new Joueur(0);
+        Joueur joueur = new Joueur(0, null);
 
         for (int i = 0; i < 5; i++) {
             joueur.m_main.retirerCarte(joueur.m_main.getLeftCard());

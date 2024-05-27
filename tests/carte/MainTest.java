@@ -33,7 +33,7 @@ public class MainTest {
     @Test
     public void test_mainGetMain()
     {
-        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0)};
         Main main = new Main(cartes);
         assertEquals(true, Arrays.equals(main.getMain().toArray(), cartes));
     }
@@ -51,23 +51,23 @@ public class MainTest {
     @Test
     public void test_mainRetirerCarte()
     {
-        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0)};
         Main main = new Main(cartes);
-        assertEquals(true, main.retirerCarte(new Pokemon(120, 100, "Carapuce", Type.EAU)).equals(new Pokemon(120, 100, "Carapuce", Type.EAU)));
+        assertEquals(true, main.retirerCarte(new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0)).equals(new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0)));
     }
 
     @Test
     public void test_mainRetirerCarte_when_pokemonPasDansMain()
     {
-        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0)};
         Main main = new Main(cartes);
-        assertEquals(null, main.retirerCarte(new Pokemon(120, 100, "Roucool", Type.AIR)));
+        assertEquals(null, main.retirerCarte(new Pokemon(120, 100, "Roucool", Type.AIR, null, 0)));
     }
 
     @Test
     public void test_mainRetirerCarte_when_pokemonNull()
     {
-        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0)};
         Main main = new Main(cartes);
         assertThrows(NullPointerException.class, () -> {
             main.retirerCarte(null);
@@ -80,15 +80,15 @@ public class MainTest {
     {
         Pokemon[] cartes = new Pokemon[] {Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon(), Pokemon.createRandomPokemon()};
         Main main = new Main(cartes);
-        main.addCarte(new Pokemon(120, 100, "Salamèche", Type.FEU));
+        main.addCarte(new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
         assertEquals(6, main.getNbCartesMain());
-        assertEquals(true, main.retirerCarte(new Pokemon(120, 100, "Salamèche", Type.FEU)).equals(new Pokemon(120, 100, "Salamèche", Type.FEU)));
+        assertEquals(true, main.retirerCarte(new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0)).equals(new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0)));
     }
 
     @Test
     public void test_mainAddCarte_when_pokemonNull()
     {
-        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0)};
         Main main = new Main(cartes);
         assertThrows(NullPointerException.class, () -> {
             main.addCarte(null);
@@ -107,11 +107,11 @@ public class MainTest {
     @Test
     public void test_mainEstVide_when_vide()
     {
-        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Salamèche", Type.FEU)};
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0)};
         Main main = new Main(cartes);
         for(int i = 0; i < 5; i++)
         {
-            main.retirerCarte(new Pokemon(120, 100, "Salamèche", Type.FEU));
+            main.retirerCarte(new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
         }
         assertEquals(true, main.estVide());
     }
@@ -120,8 +120,8 @@ public class MainTest {
     @Test
     public void test_mainGetLeftCard()
     {
-        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU), new Pokemon(120, 100, "Carapuce", Type.EAU)};
+        Pokemon[] cartes = new Pokemon[] {new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0), new Pokemon(120, 100, "Carapuce", Type.EAU, null, 0)};
         Main main = new Main(cartes);
-        assertEquals(true, main.getLeftCard().equals(new Pokemon(120, 100, "Salamèche", Type.FEU)));
+        assertEquals(true, main.getLeftCard().equals(new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0)));
     }
 }

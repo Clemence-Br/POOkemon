@@ -15,7 +15,7 @@ public class TerrainTest {
     @Test
     public void test_terrainGetTerrain_when_vide()
     {
-        Terrain terrain = new Terrain();
+        Terrain terrain = new Terrain(null);
         Pokemon[] tabPokemon = new Pokemon[3];
         assertEquals(true, Arrays.equals(terrain.getTerrain(), tabPokemon));
     }
@@ -24,22 +24,22 @@ public class TerrainTest {
     @Test
     public void test_terrainPlacerPokemon()
     {
-        Terrain terrain = new Terrain();
+        Terrain terrain = new Terrain(null);
         Pokemon[] tabPokemon = new Pokemon[3];
-        terrain.placerPokemon(0, new Pokemon(120, 100, "Salamèche", Type.FEU));
-        tabPokemon[0] = new Pokemon(120, 100, "Salamèche", Type.FEU);
+        terrain.placerPokemon(0, new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
+        tabPokemon[0] = new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0);
         assertEquals(true, Arrays.equals(terrain.getTerrain(), tabPokemon));
     }
 
     @Test
     public void test_terrainPlacerPokemon_when_null()
     {
-        Terrain terrain = new Terrain();
+        Terrain terrain = new Terrain(null);
         Pokemon[] tabPokemon = new Pokemon[3];
-        terrain.placerPokemon(0, new Pokemon(120, 100, "Salamèche", Type.FEU));
-        tabPokemon[0] = new Pokemon(120, 100, "Salamèche", Type.FEU);
-        terrain.placerPokemon(1, new Pokemon(120, 100, "Salamèche", Type.FEU));
-        tabPokemon[1] = new Pokemon(120, 100, "Salamèche", Type.FEU);
+        terrain.placerPokemon(0, new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
+        tabPokemon[0] = new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0);
+        terrain.placerPokemon(1, new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
+        tabPokemon[1] = new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0);
         terrain.placerPokemon(0, null);
         tabPokemon[0] = null;
         assertEquals(true, Arrays.equals(terrain.getTerrain(), tabPokemon));
@@ -47,17 +47,17 @@ public class TerrainTest {
 
     public void test_terrainPlacerPokemon_when_iInf0()
     {
-        Terrain terrain = new Terrain();
+        Terrain terrain = new Terrain(null);
         assertThrows(IllegalArgumentException.class, () -> {
-            terrain.placerPokemon(-5, new Pokemon(120, 100, "Salamèche", Type.FEU));
+            terrain.placerPokemon(-5, new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
         });
     }
 
     public void test_terrainPlacerPokemon_when_iSup2()
     {
-        Terrain terrain = new Terrain();
+        Terrain terrain = new Terrain(null);
         assertThrows(IllegalArgumentException.class, () -> {
-            terrain.placerPokemon(5, new Pokemon(120, 100, "Salamèche", Type.FEU));
+            terrain.placerPokemon(5, new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
         });
     }
 
@@ -65,23 +65,23 @@ public class TerrainTest {
     @Test
     public void test_terrainCaseLibre()
     {
-        Terrain terrain = new Terrain();
-        terrain.placerPokemon(0, new Pokemon(120, 100, "Salamèche", Type.FEU));
+        Terrain terrain = new Terrain(null);
+        terrain.placerPokemon(0, new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
         assertEquals(true, terrain.caseLibre(1));
     }
 
     @Test
     public void test_terrainCaseLibre_when_notLibre()
     {
-        Terrain terrain = new Terrain();
-        terrain.placerPokemon(0, new Pokemon(120, 100, "Salamèche", Type.FEU));
+        Terrain terrain = new Terrain(null);
+        terrain.placerPokemon(0, new Pokemon(120, 100, "Salamèche", Type.FEU, null, 0));
         assertEquals(false, terrain.caseLibre(0));
     }
 
     @Test
     public void test_terrainCaseLibre_when_iInf0()
     {
-        Terrain terrain = new Terrain();
+        Terrain terrain = new Terrain(null);
         assertThrows(IllegalArgumentException.class, () -> {
             terrain.caseLibre(-5);
         });
@@ -90,7 +90,7 @@ public class TerrainTest {
     @Test
     public void test_terrainCaseLibre_when_iSup2()
     {
-        Terrain terrain = new Terrain();
+        Terrain terrain = new Terrain(null);
         assertThrows(IllegalArgumentException.class, () -> {
             terrain.caseLibre(5);
         });
