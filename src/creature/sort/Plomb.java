@@ -14,6 +14,13 @@ public class Plomb extends Pouvoir{
                 "Le Plomb est un nouvel élément sur lequel tous les autres éléments ont un avantage.\n", true);
     }
 
+    /**
+     * Utilise le pouvoir Plomb sur un Pokémon choisi par le joueur.
+     * 
+     * @param joueur: joueur qui utilise le pouvoir.
+     * @param joueurAdversaire: joueur adverse.
+     * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
+     */
     public String utiliseJoueur(Joueur joueur, Joueur joueurAdversaire){
         Scanner saisie = new Scanner(System.in);
         int choix = -1;
@@ -32,6 +39,13 @@ public class Plomb extends Pouvoir{
         return poke.getNom() + " est maintenant de type plomb !\n";
     }
 
+    /**
+     * Utilise le pouvoir Plomb sur un Pokémon choisi automatiquement par le Bot.
+     * 
+     * @param joueur: joueur qui utilise le pouvoir.
+     * @param joueurAdversaire: joueur adverse.
+     * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
+     */
     public String utiliseBot(Joueur joueur, Joueur joueurAdversaire){
         Random rnd = new Random();
         int choix = -1;

@@ -126,6 +126,23 @@ public class PokemonTest {
 
     
     @Test
+    public void test_pokemonSoin_when_FullVie()
+    {
+        Pokemon pok1 = new Pokemon(120, 100, "Salaméche", Type.FEU, null, 0);
+        pok1.soin(10);
+        assertEquals(120, pok1.getVie());
+    }
+
+    @Test
+    public void test_pokemonSoin_when_NotFullVie()
+    {
+        Pokemon pok1 = new Pokemon(120, 100, "Salaméche", Type.FEU, null, 0);
+        pok1.takeDmg(50);
+        pok1.soin(30);
+        assertEquals(100, pok1.getVie());
+    }
+
+    @Test
     public void test_pokemonTakeDmg_when_DmgSupVie()
     {
         Pokemon pok1 = new Pokemon(120, 100, "Salaméche", Type.FEU, null, 0);

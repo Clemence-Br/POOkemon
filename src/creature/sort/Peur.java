@@ -13,6 +13,13 @@ public class Peur extends Pouvoir{
                 "les attaques de celui-ci infligent 10 dégâts de moins.", true);
     }
 
+    /**
+     * Utilise le pouvoir Peur sur un Pokémon choisi par le joueur.
+     * 
+     * @param joueur: joueur qui utilise le pouvoir.
+     * @param joueurAdversaire: joueur adverse.
+     * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
+     */
     public String utiliseJoueur(Joueur joueur, Joueur joueurAdversaire){
         Scanner saisie = new Scanner(System.in);
         int choix = -1;
@@ -31,6 +38,13 @@ public class Peur extends Pouvoir{
         return poke.getNom() + " inflige maintenant 10 dégàts de moins !\n";
     }
 
+    /**
+     * Utilise le pouvoir Peur sur un Pokémon choisi automatiquement par le Bot.
+     * 
+     * @param joueur: joueur qui utilise le pouvoir.
+     * @param joueurAdversaire: joueur adverse.
+     * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
+     */
     public String utiliseBot(Joueur joueur, Joueur joueurAdversaire){
         Random rnd = new Random();
         int choix = -1;

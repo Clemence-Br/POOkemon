@@ -12,6 +12,13 @@ public class SoinTotal extends Pouvoir {
         super("Soin Total", "Le Pokémon choisit un Pokémon de son camp (éventuellement lui-même). Celui-ci regagne toute sa vie.", true);
     }
 
+    /**
+     * Utilise le pouvoir SoinTotal sur un Pokémon choisi par le joueur.
+     * 
+     * @param joueur: joueur qui utilise le pouvoir.
+     * @param joueurAdversaire: joueur adverse.
+     * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
+     */
     public String utiliseJoueur(Joueur joueur, Joueur joueurAdvesaire) {
         Scanner saisie = new Scanner(System.in);
         int choixPokemon = -1;
@@ -32,6 +39,13 @@ public class SoinTotal extends Pouvoir {
         return pokeChoix.getNom() + " a été soigné de " + vie + " points de vie. Il est desormait full vie !\n";
     }
 
+    /**
+     * Utilise le pouvoir SoinTotal sur un Pokémon choisi automatiquement par le Bot.
+     * 
+     * @param joueur: joueur qui utilise le pouvoir.
+     * @param joueurAdversaire: joueur adverse.
+     * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
+     */
     public String utiliseBot(Joueur joueur, Joueur joueurAdvesaire) {
         Random rnd = new Random();
         int choixPokemon = -1;

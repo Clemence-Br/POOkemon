@@ -13,6 +13,13 @@ public class FerveurGuerriere extends Pouvoir{
                 "Jusqu'à la fin de la partie ou à la mort du Pokémon choisi, les attaques de celui-ci infligent 10 dégâts de plus.", true);
     }
 
+    /**
+     * Utilise le pouvoir FerveurGuerriere sur un Pokémon choisi par le joueur.
+     * 
+     * @param joueur: joueur qui utilise le pouvoir.
+     * @param joueurAdversaire: joueur adverse.
+     * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
+     */
     public String utiliseJoueur(Joueur joueur, Joueur joueurAdversaire){
         Scanner saisie = new Scanner(System.in);
         int choix = -1;
@@ -31,6 +38,13 @@ public class FerveurGuerriere extends Pouvoir{
         return poke.getNom() + " inflige maintenant 10 dégàts supplémentaires !\n";
     }
 
+    /**
+     * Utilise le pouvoir FerveurGuerriere sur un Pokémon choisi par automatiquement par le Bot.
+     * 
+     * @param joueur: joueur qui utilise le pouvoir.
+     * @param joueurAdversaire: joueur adverse.
+     * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
+     */
     public String utiliseBot(Joueur joueur, Joueur joueurAdversaire){
         Random rnd = new Random();
         int choix = -1;

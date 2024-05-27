@@ -8,10 +8,18 @@ public enum Type {
     ETHER,
     PLOMB;
 
-    // Renvoie 0, 1 ou 2 en fonction de la faiblesse ou de la resistance de defPoke :
-    // - 0 : Resistance
-    // - 1 : Neutre
-    // - 2 : Faiblesse
+    /**
+     * Calcule l'affinité entre deux types de créatures.
+     * 
+     * @param attType: type d'attaque
+     * @param defType: type de défense
+     * @return l'affinité entre les deux types de créatures:
+     *         - 2 si le type d'attaque est super efficace contre le type de défense
+     *         - 1 si le type d'attaque est normal contre le type de défense
+     *         - 0 si le type d'attaque est peu efficace contre le type de défense
+     *         - -1 si les types de créatures sont invalides
+     * @throws NullPointerException si attType ou defType est null
+     */
     public static int affinite(Type attType, Type defType)
     {
         if(attType == null || defType == null)

@@ -12,6 +12,13 @@ public class Kamikaze extends Pouvoir {
         super("Kamikaze", "Le Pokémon choisi un Pokémon du camp adverse. Les deux Pokémons sont alors éliminés.", true);
     }
 
+    /**
+     * Utilise le pouvoir Kamikaze sur un Pokémon choisi par le joueur.
+     * 
+     * @param joueur: joueur qui utilise le pouvoir.
+     * @param joueurAdversaire: joueur adverse.
+     * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
+     */
     public String utiliseJoueur(Joueur joueur, Joueur joueurAdvesaire) {
         Scanner saisie = new Scanner(System.in);
         int choixPokemon = -1;
@@ -32,6 +39,13 @@ public class Kamikaze extends Pouvoir {
         return pokeChoix.getNom() + " a été tué !\n";
     }
 
+    /**
+     * Utilise le pouvoir Kamikaze sur un Pokémon choisi automatiquement par le Bot.
+     * 
+     * @param joueur: joueur qui utilise le pouvoir.
+     * @param joueurAdversaire: joueur adverse.
+     * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
+     */
     public String utiliseBot(Joueur joueur, Joueur joueurAdvesaire) {
         Random rnd = new Random();
         int choixPokemon = -1;

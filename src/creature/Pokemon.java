@@ -38,6 +38,17 @@ public class Pokemon {
 
     private static ArrayList<Pouvoir> powerList = new ArrayList<>(Arrays.asList(new Ether(), new FerveurGuerriere(), new Kamikaze(), new Peur(), new Plomb(), new Resistance(), new SoinTotal(), new SoinTotal(), new SoinZone()));
 
+
+    /**
+     * Constructeur de la classe Pokemon.
+     * 
+     * @param vie: valeur de vie du Pokemon
+     * @param attaque: valeur d'attaque du Pokemon
+     * @param nom: nom du Pokemon
+     * @param type: type du Pokemon
+     * @param pouvoir: pouvoir du Pokemon
+     * @param resistance: résistance du Pokemon
+     */
     public Pokemon(int vie, int attaque, String nom, Type type, Pouvoir pouvoir, int resistance){ // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
         m_vie = vie;
         m_vieMax = vie;
@@ -48,6 +59,12 @@ public class Pokemon {
         m_resistance = resistance;
     }
 
+
+    /**
+     * Constructeur de copie pour la classe Pokemon.
+     * 
+     * @param otherPok: le Pokemon à copier.
+     */
     public Pokemon(Pokemon otherPok)
     {
         m_vie = otherPok.m_vie;
@@ -59,6 +76,11 @@ public class Pokemon {
         m_resistance = otherPok.m_resistance;
     }
 
+    /**
+     * Crée un Pokémon aléatoire.
+     * 
+     * @return Pokemon avec des attributs générés aléatoirement.
+     */
     public static Pokemon createRandomPokemon(){
         Random r = new Random();
         int vie = 0;
@@ -88,46 +110,109 @@ public class Pokemon {
         return new Pokemon(vie,attaque,nom,type, pouvoir, resistance);
     }
 
+    /**
+     * Renvoie la valeur de vie du Pokémon.
+     *
+     * @return valeur de vie du Pokémon.
+     */
     public int getVie() {
         return m_vie;
     }
 
+    /**
+     * Renvoie la valeur maximale de points de vie du Pokémon.
+     *
+     * @return valeur maximale de points de vie du Pokémon.
+     */
     public int getVieMax(){
         return m_vieMax;
     }
 
+    /**
+     * Renvoie la valeur de l'attaque du Pokémon.
+     *
+     * @return valeur de l'attaque du Pokémon.
+     */
     public int getAttaque() {
         return m_attaque;
     }
 
+    /**
+     * Renvoie le nom du Pokémon.
+     *
+     * @return nom du Pokémon.
+     */
     public String getNom() {
         return m_nom;
     }
 
+    /**
+     * Renvoie le type du Pokémon.
+     *
+     * @return type du Pokémon.
+     */
     public Type getType() {
         return m_type;
     }
 
+    /**
+     * Renvoie la résistance du Pokémon.
+     *
+     * @return résistance du Pokémon.
+     */
     public int getResistance(){return m_resistance;}
 
+    /**
+     * Renvoie le pouvoir du Pokémon.
+     *
+     * @return pouvoir du Pokémon.
+     */
     public Pouvoir getPouvoir(){return m_pouvoir;}
 
+    /**
+     * Modifie la valeur de vie du Pokémon.
+     * 
+     * @param vie: nouvelle valeur de vie du Pokémon.
+     */
     public void setVie(int vie) {
         m_vie = vie;
     }
 
+    /**
+     * Modifie la valeur de l'attaque du Pokémon.
+     * 
+     * @param ajout: valeur à ajouter à l'attaque du Pokémon
+     */
     public void setAttaque(int ajout){
         m_attaque += ajout;
     }
 
+    /**
+     * Définit le type du Pokémon.
+     * 
+     * @param type: type du Pokémon.
+     */
     public void setType(Type type){
         m_type = type;
     }
 
+    /**
+     * Modifie la résistance du Pokémon en ajoutant la valeur spécifiée.
+     * 
+     * @param ajout: valeur à ajouter à la résistance du Pokémon
+     */
     public void setResistance(int ajout){
         m_resistance += ajout;
     }
 
+    /**
+     * Utilise le pouvoir du Pokémon.
+     * 
+     * @param joueur: joueur qui utilise le pouvoir du Pokémon.
+     * @param joueurAdversaire: joueur adverse.
+     * @param isBot: indique si le joueur est un bot ou non.
+     * @return chaîne de caractères représentant le résultat de l'utilisation du pouvoir.
+     */
     public String utilisePouvoir(Joueur joueur, Joueur joueurAdversaire, boolean isBot) {
         String result = "";
 
@@ -150,6 +235,12 @@ public class Pokemon {
         return result;
     }
 
+    /**
+     * Réduit les points de vie du Pokémon en fonction des dégâts infligés.
+     * 
+     * @param dmg: dégâts infligés au Pokémon
+     * @return true si les dégâts ont été appliqués avec succès, false sinon
+     */
     public boolean takeDmg(int dmg){
         if(dmg >= 0){
             if(m_vie - dmg + m_resistance < 0){
@@ -163,6 +254,12 @@ public class Pokemon {
         return false;
     }
 
+    /**
+     * Permet de soigner le Pokémon en ajoutant une quantité de points de vie spécifiée.
+     * 
+     * @param vi: quantité de points de vie à ajouter
+     * @return true si les points de vie ont été modifiés, false sinon
+     */
     public boolean soin(int vie) {
         if(vie >= 0) {
             if(m_vie + vie > m_vieMax) {
@@ -176,6 +273,13 @@ public class Pokemon {
         return false;
     }
 
+    /**
+     * Effectue une attaque sur un autre Pokémon.
+     * 
+     * @param othe: Pokémon sur lequel l'attaque est effectuée
+     * @return les dégâts infligés par l'attaque
+     * @throws NullPointerException si le Pokémon cible est null
+     */
     public int attaque(Pokemon other){
         if(other == null)
         {
@@ -199,10 +303,22 @@ public class Pokemon {
         return dmg;
     }
 
+    /**
+     * Vérifie si le Pokémon est mort.
+     * 
+     * @return true si le Pokémon est mort, sinon false.
+     */
     public boolean estMort(){
         return m_vie == 0 ? true : false;
     }
 
+    /**
+     * Retourne la valeur minimale de la vie parmi les Pokémon donnés.
+     *
+     * @param pokemons: liste des Pokémon.
+     * @return La valeur minimale de la vie parmi les Pokémon.
+     * @throws IllegalArgumentException si la liste de Pokémon est vide ou nulle.
+     */
     public static int getMinVie(ArrayList<Pokemon> pokemons) {
         if (pokemons == null || pokemons.isEmpty()) {
             throw new IllegalArgumentException("La liste de pokemon ne pas être vide ou null");
@@ -228,6 +344,12 @@ public class Pokemon {
         return minHealth;
     }
 
+    /**
+     * Vérifie si l'objet spécifié est égal à ce Pokémon.
+     * 
+     * @param other: objet à comparer avec ce Pokémon
+     * @return true si l'objet spécifié est égal à ce Pokémon, false sinon
+     */
     @Override
     public boolean equals(Object other) {
         if(other == null || other.getClass() != getClass())
