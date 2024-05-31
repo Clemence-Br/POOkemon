@@ -14,6 +14,12 @@ public class Partie {
     private Joueur m_joueurAct;
     private int m_tour;
 
+    /**
+    * Constructeur de la classe Partie.
+    * Initialise une nouvelle partie en créant un joueur humain et un bot.
+    * Détermine aléatoirement le premier joueur et attribue le chiffre inverse au bot.
+    * Initialise le tour à 0.
+    */
     public Partie(){
         // nombre aléatoire pour déterminer si le joueur est 1er(0) ou 2ème(1)
         // et donne le chiffre inverse au bot
@@ -26,30 +32,77 @@ public class Partie {
         m_tour = 0;
     }
 
+    /**
+     * Renvoie le joueur humain associé à cette partie.
+     *
+     * @return joueur humain associé à cette partie.
+     */
     public Joueur getJoueur() {
         return m_joueur;
     }
 
+    /**
+     * Renvoie le joueur bot de la partie.
+     *
+     * @return joueur bot de la partie.
+     */
     public Bot getBot() {
         return m_bot;
     }
 
+    /**
+     * Renvoie le joueur actuel.
+     *
+     * @return joueur actuel.
+     */
     public Joueur getJoueurAct(){
         return m_joueurAct;
     }
 
+    /**
+     * Renvoie le numéro du tour actuel de la partie.
+     *
+     * @return numéro du tour actuel.
+     */
     public int getTour(){
         return m_tour;
     }
 
+    /**
+     * Passe au joueur suivant.
+     * Cette méthode met à jour le joueur actuel en fonction du joueur actuel :
+     * - Si le joueur actuel est égal au joueurhumain, le joueur actuel devient le bot.
+     * - Sinon, le joueur actuel devient le joueur humain.
+     */
     private void joueurSuivant(){
         m_joueurAct = m_joueurAct == m_joueur ? m_bot : m_joueur;
     }
 
+    /**
+     * Renvoie les Pokémon présents sur le terrain du joueur actuel.
+     *
+     * @return tableau de Pokémon représentant les Pokémon présents sur le terrain du joueur actuel.
+     */
     private Pokemon[] getPokemonTerrain(){
         return m_joueurAct.getMonTerrain().getTerrain();
     }
 
+    /**
+     * Méthode qui gère le tour du joueur.
+     * Elle effectue les actions suivantes :
+     * 1. Charge terrain.
+     * 2. Pioche une carte si le deck du joueur n'est pas vide.
+     * 3. Si le joueur est humain :
+     *    - Demande au joueur de placer un Pokémon sur le terrain s'il y a de la place et des cartes en main.
+     *    - Si le Pokémon sur le terrain possède un pouvoir, demande au joueur s'il souhaite l'utiliser.
+     *    - Si le Pokémon sur le terrain peut attaquer, demande au joueur s'il souhaite attaquer et contre quel Pokémon.
+     * 4. Si le joueur est un bot :
+     *    - Attend pendant 2 secondes pour simuler la réflexion du bot.
+     *    - Place un Pokémon sur le terrain.
+     *    - Attend à nouveau pendant 2 secondes.
+     *    - Si le bot a des Pokémon sur le terrain, attaque avec l'un d'eux.
+     * 5. Recharge le terrain après chaque action.
+     */
     private void tourJoueur(){
         // Pioche
         if(!m_joueurAct.getMonDeck().estVide()){
@@ -159,6 +212,13 @@ public class Partie {
         }
     }
 
+    /**
+     * Méthode qui gère le déroulement global de la partie.
+     * La partie se déroule tant que le joueur et le bot ne sont pas en game over.
+     * À chaque tour, le joueur joue, puis le joueur suivant joue.
+     * Le tour est incrémenté à chaque fois.
+     * Une fois la partie terminée, affiche un message de fin de jeu en fonction du résultat.
+     */
     public void partieGlobal(){
         while(!m_joueur.gameOver() && !m_bot.gameOver()){
             tourJoueur();
