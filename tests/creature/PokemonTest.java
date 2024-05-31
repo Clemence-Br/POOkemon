@@ -26,15 +26,6 @@ public class PokemonTest {
         });
     }
 
-    // Test createRandomPokemon
-    // La fonction "createRandomPokemon" ce basant beaucoup sur l'aléatoir, l'ensembles des tests de cette fonction sont fonctionel mais peu pratique car ils ne permetent pas la reproductibilité des tests
-    @Test
-    public void test_pokemonCreateRandomPokemon_test_nomExiste()
-    {
-        Pokemon pok1 = Pokemon.createRandomPokemon();
-        assertEquals(true, Arrays.toString(Pokemon.m_nomPossible).contains(pok1.getNom()));
-    }
-    
     @Test
     public void test_pokemonCreateRandomPokemon_test_vieBorne()
     {

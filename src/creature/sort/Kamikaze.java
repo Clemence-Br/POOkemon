@@ -13,46 +13,32 @@ public class Kamikaze extends Pouvoir {
     }
 
     /**
-     * Utilise le pouvoir Kamikaze sur un Pokémon choisi par le joueur.
+     * Utilise le pouvoir Kamikaze sur le Pokémon choisie.
      * 
      * @param joueur: joueur qui utilise le pouvoir.
      * @param joueurAdversaire: joueur adverse.
      * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
      */
-    public String utiliseJoueur(Joueur joueur, Joueur joueurAdvesaire) {
-        Scanner saisie = new Scanner(System.in);
+    public String utilise(Joueur joueur, Joueur joueurAdvesaire) {
         int choixPokemon = -1;
-        do {
-            System.out.println("Quel pokemon vouler vous éliminé ?");
-            System.out.println("Veuillez saisir un nombre entre 0 et 2");
-            while (!saisie.hasNextInt()) {
-                saisie.next();
+        if(joueur.getNom() == "Joueur") {
+            Scanner saisie = new Scanner(System.in);
+            do {
+                System.out.println("Quel pokemon vouler vous éliminé ?");
+                System.out.println("Veuillez saisir un nombre entre 0 et 2");
+                while (!saisie.hasNextInt()) {
+                    saisie.next();
+                }
+                choixPokemon = saisie.nextInt();
             }
-            choixPokemon = saisie.nextInt();
+            while (choixPokemon < 0 || choixPokemon > 2 || joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon] == null);
+        } else {
+            Random rnd = new Random();
+            do {
+                choixPokemon = rnd.nextInt(3);
+            }
+            while (joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon] == null);
         }
-        while (choixPokemon < 0 || choixPokemon > 2 || joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon] == null);
-
-        Pokemon pokeChoix = joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon];
-        pokeChoix.setVie(0);
-        joueurAdvesaire.getMonTerrain().retirerPokemon(pokeChoix, joueurAdvesaire.getMaDefausse());
-
-        return pokeChoix.getNom() + " a été tué !\n";
-    }
-
-    /**
-     * Utilise le pouvoir Kamikaze sur un Pokémon choisi automatiquement par le Bot.
-     * 
-     * @param joueur: joueur qui utilise le pouvoir.
-     * @param joueurAdversaire: joueur adverse.
-     * @return Un message indiquant que le Pokémon a utilisé le pouvoir.
-     */
-    public String utiliseBot(Joueur joueur, Joueur joueurAdvesaire) {
-        Random rnd = new Random();
-        int choixPokemon = -1;
-        do {
-            choixPokemon = rnd.nextInt(3);
-        }
-        while (joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon] == null);
 
         Pokemon pokeChoix = joueurAdvesaire.getMonTerrain().getTerrain()[choixPokemon];
         pokeChoix.setVie(0);

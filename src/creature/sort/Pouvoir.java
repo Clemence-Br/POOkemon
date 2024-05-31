@@ -41,20 +41,11 @@ public abstract class Pouvoir {
     }
 
     /**
-     * Utilise le pouvoir du Pokemon sur le joueur spécifié et le joueur adversaire en mode joueur.
+     * Utilise le pouvoir du Pokemon sur le joueur spécifié et le joueur adversaire.
      *
      * @param joueur: joueur sur lequel le pouvoir est utilisé.
      * @param joueurAdversaire: joueur adversaire sur lequel le pouvoir est utilisé.
      * @return Une chaîne de caractères représentant le résultat de l'utilisation du pouvoir.
      */
-    public abstract String utiliseJoueur(Joueur joueur, Joueur joueurAdversaire);
-
-    /**
-     * Utilise le pouvoir du Pokemon sur le joueur spécifié et le joueur adversaire en mode bot.
-     *
-     * @param joueur: joueur sur lequel le pouvoir est utilisé.
-     * @param joueurAdversaire: joueur adversaire sur lequel le pouvoir est utilisé.
-     * @return Une chaîne de caractères représentant le résultat de l'utilisation du pouvoir.
-     */
-    public abstract String utiliseBot(Joueur joueur, Joueur joueurAdversaire);
+    public abstract String utilise(Joueur joueur, Joueur joueurAdversaire);
 }

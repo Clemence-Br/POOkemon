@@ -214,13 +214,7 @@ public class Pokemon {
      * @return chaîne de caractères représentant le résultat de l'utilisation du pouvoir.
      */
     public String utilisePouvoir(Joueur joueur, Joueur joueurAdversaire, boolean isBot) {
-        String result = "";
-
-        if (isBot) {
-            result += m_pouvoir.utiliseBot(joueur, joueurAdversaire) + "\n";
-        } else {
-            result += m_pouvoir.utiliseJoueur(joueur, joueurAdversaire) + "\n";
-        }
+        String result = m_pouvoir.utilise(joueur, joueurAdversaire) + "\n";
 
         if(m_pouvoir.getNom() == "Kamikaze") {
             this.setVie(0);
