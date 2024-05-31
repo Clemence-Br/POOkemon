@@ -9,6 +9,11 @@ import deroulement.Partie;
 import deroulement.Terrain;
 
 public class Affichage {
+    /**
+     * Affiche le terrain en utilisant les informations fournies par l'objet Terrain.
+     * 
+     * @param terrain Terrain contenant les informations sur le terrain.
+     */
     public static void afficherTerrain(Terrain terrain) {
         String[] attaques = new String[3];
         String[] vies = new String[3];
@@ -75,6 +80,12 @@ public class Affichage {
         System.out.print(result);
     }
 
+    /**
+     * Méthode permetant de centrer un texte en ajoutant des espaces avant et après le texte.
+     * 
+     * @param mot Le texte à centrer.
+     * @return Le texte centré avec des espaces ajoutés avant et après.
+     */
     private static String centrerTexte(String mot){
         String espace = "";
         for(int i = 0; i < (19 - mot.length()) / 2; i++){
@@ -83,6 +94,12 @@ public class Affichage {
         return espace;
     }
 
+    /**
+     * Affiche le tour spécifié avec le numéro et le nom donnés.
+     * 
+     * @param numTour Le numéro du tour.
+     * @param nom (Bot ou Joueur).
+     */
     public static void afficherTour(int numTour, String nom){
         String result = "********************************************************************************\n" +
                 "                           Tour " + numTour + " de " + nom +
@@ -91,6 +108,11 @@ public class Affichage {
         System.out.println(result);
     }
 
+    /**
+     * Affiche les informations des Pokémon présents dans la main.
+     * 
+     * @param main, main contenant les Pokémon à afficher.
+     */
     public static void afficherMain(Main main){
         String result = "En main :\n";
         for(Pokemon poke : main.getMain()){
@@ -107,16 +129,31 @@ public class Affichage {
         System.out.println(result);
     }
 
+    /**
+     * Affiche le nombre de cartes dans la pioche d'un deck.
+     * 
+     * @param dec, deck contenant la pioche.
+     */
     public static void afficherPioche(Deck deck){
         String result = "pioche : " + deck.getNbCartesDeck() + " pokemons";
         System.out.println(result);
     }
 
+    /**
+     * Affiche le contenu de la défause.
+     * 
+     * @param defausse, défause contenant les cartes Pokémon.
+     */
     public static void afficherDefausse(Defausse defausse){
         String result = "defausse : " + defausse.getNbCartesDefausse() + " pokemons\n";
         System.out.println(result);
     }
 
+    /**
+     * Affiche les options de sélection des Pokémon à jouer.
+     * 
+     * @param main, Main contenant la liste des Pokémon disponibles.
+     */
     public static void afficherQuiPoser(Main main){
         String result = "Quel pokemon souhaitez-vous jouer ?\n";
         for(int i = 0; i < main.getMain().size(); i++){
@@ -125,14 +162,29 @@ public class Affichage {
         System.out.println(result);
     }
 
+    /**
+     * Affiche une demande à l'utilisateur s'il souhaite utiliser le pouvoir d'un Pokémon.
+     * 
+     * @param poke, Pokémon dont on souhaite utiliser le pouvoir
+     */
     public static void afficherSiUtiliserPouvoir(Pokemon poke){
         System.out.println("Voulez-vous utiliser le pouvoir de " + poke.getNom() + " ? (o/n) : ");
     }
 
+    /**
+     * Affiche une demande à l'utilisateur s'il souhaite attaquer avec un Pokémon donné.
+     * 
+     * @param poke, Pokémon pour lequel la demande est affichée.
+     */
     public static void afficherSiAttaquer(Pokemon poke){
         System.out.println("Voulez-vous attaquer avec " + poke.getNom() + " ? (o/n) : ");
     }
 
+    /**
+     * Affiche la liste des Pokémon présents sur le terrain et demande à l'utilisateur quel Pokémon il souhaite attaquer.
+     * 
+     * @param terrain, terrain contenant les Pokémon.
+     */
     public static void afficherQuiAttaquer(Terrain terrain){
         String result = "Quel pokémon voulez-vous attaquer :\n";
         for(int i = 0; i < terrain.getTerrain().length; i++){
@@ -143,10 +195,20 @@ public class Affichage {
         System.out.println(result);
     }
 
+    /**
+     * Affiche le résultat d'une attaque pour le bot.
+     * 
+     * @param result le résultat de l'attaque à afficher
+     */
     public static void afficherAttaqueBot(String result){
         System.out.println(result);
     }
 
+    /**
+     * Affiche un message de fin de jeu en fonction du résultat.
+     * 
+     * @param gagne un booléen indiquant si le joueur a gagné ou non
+     */
     public static void afficherFinJeu(boolean gagne){
         if(gagne){
             System.out.println("********************************************************************************\n" +
@@ -160,14 +222,32 @@ public class Affichage {
         }
     }
 
+    /**
+     * Affiche une ligne de démarcation composée de tirets pour séparer visuellement le contenu.
+     */
     public static void ligneDeDemarcation(){
         System.out.println("\n----------------------------------------------------------------------------------------------------\n");
     }
 
+    /**
+     * Affiche l'action de piocher des cartes.
+     * 
+     * @param nom le nom du joueur qui pioche les cartes
+     * @param nbCartes le nombre de cartes piochées
+     */
     public static void afficherActionPiocher(String nom, int nbCartes){
         System.out.println(nom + " pioche " + nbCartes + " pokémons dans son deck...\n");
     }
 
+    /**
+     * Recharge l'affichage du terrain avec les informations de la partie donnée.
+     * Affiche le tour actuel et le nom du joueur actuel.
+     * Affiche la pioche, la défausse et le terrain du bot.
+     * Affiche une ligne de démarcation.
+     * Affiche le terrain, la pioche, la défausse et la main du joueur.
+     *
+     * @param partie, lapartie contenant les informations à afficher.
+     */
     public static void reloadTerrain(Partie partie){
         Affichage.afficherTour(partie.getTour(), partie.getJoueurAct().getNom());
         Affichage.afficherPioche(partie.getBot().getMonDeck());

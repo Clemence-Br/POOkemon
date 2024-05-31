@@ -12,11 +12,20 @@ import deroulement.Terrain;
 
 public class Bot extends Joueur {
 
+    /**
+    * Constructeur de la classe Bot.
+    * 
+    * @param numJoueur le numéro du joueur
+    * @param partie l'instance de la partie en cours
+    */
     public Bot(int numJoueur, Partie partie){
         super(numJoueur, partie);
         m_nom = "Bot";
     }
 
+    /**
+     * Place un Pokémon sur le terrain si une case est libre et si le deck du joueur n'est pas vide.
+     */
     public void posePokemon(){
         for(int i = 0; i < m_terrain.getTerrain().length; i++){
             if(m_terrain.caseLibre(i) && !m_main.estVide()){
@@ -25,6 +34,13 @@ public class Bot extends Joueur {
         }
     }
 
+    /**
+     * Effectue la phase d'attaque du Bot.
+     * 
+     * @param terrainAdversaire Le terrain de jeu de l'adversaire.
+     * @param defausseAdverse La défausse de l'adversaire.
+     * @return Une chaîne de caractères contenant les attaques effectuées par le bot.
+     */
     public String attaque(Terrain terrainAdversaire, Defausse defausseAdverse){
         String attaquesBot = "";
         for (Pokemon pokemonBot : super.m_terrain.getTerrain()) {
