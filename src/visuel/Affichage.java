@@ -29,6 +29,26 @@ public class Affichage {
                 attaques[i] = "Attaque: " + terrain.getTerrain()[i].getAttaque();
                 vies[i] = "Vie: " + terrain.getTerrain()[i].getVie() + "/" + terrain.getTerrain()[i].getVieMax();
                 affinites[i] = "Affinite: " + terrain.getTerrain()[i].getType();
+                switch(terrain.getTerrain()[i].getType()){
+                    case FEU:
+                      affinites[i] += " \uD83D\uDD25";
+                      break;
+                    case EAU:
+                        affinites[i] += " \uD83D\uDCA7";
+                        break;
+                    case AIR:
+                        affinites[i] += " \uD83D\uDCA8";
+                        break;
+                    case TERRE:
+                        affinites[i] += " \uD83C\uDF31";
+                        break;
+                    case PLOMB:
+                        affinites[i] += " \uD83D\uDD28";
+                        break;
+                    case ETHER:
+                        affinites[i] += " \uD83C\uDF00";
+                        break;
+                }
                 noms[i] = terrain.getTerrain()[i].getNom();
                 barre[i] = "*---------------------*";
                 cote[i] = "|";
@@ -122,6 +142,7 @@ public class Affichage {
             }
             else if(poke.getPouvoir() != null){
                 result += ", Pouvoir: " + poke.getPouvoir().getNom();
+                result += " >>> (" + poke.getPouvoir().getDescription() + ")";
             }
             result += "\n";
         }

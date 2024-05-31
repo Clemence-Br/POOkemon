@@ -104,11 +104,11 @@ public class Partie {
      * 5. Recharge le terrain après chaque action.
      */
     private void tourJoueur(){
-        Affichage.reloadTerrain(this);
         // Pioche
         if(!m_joueurAct.getMonDeck().estVide()){
             m_joueurAct.pioche();
         }
+        Affichage.reloadTerrain(this);
 
         if(m_joueurAct.getNom().equals("Joueur")){
             Scanner saisie = new Scanner(System.in);
