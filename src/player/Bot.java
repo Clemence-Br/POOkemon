@@ -8,7 +8,7 @@ import carte.Defausse;
 import creature.Pokemon;
 import creature.Type;
 import deroulement.Partie;
-import deroulement.Terrain;
+import carte.Terrain;
 
 public class Bot extends Joueur {
 

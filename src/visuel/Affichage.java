@@ -4,9 +4,8 @@ import carte.Deck;
 import carte.Defausse;
 import carte.Main;
 import creature.Pokemon;
-import creature.Type;
 import deroulement.Partie;
-import deroulement.Terrain;
+import carte.Terrain;
 
 public class Affichage {
     /**

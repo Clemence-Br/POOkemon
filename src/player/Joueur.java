@@ -5,7 +5,7 @@ import carte.Defausse;
 import carte.Main;
 import creature.Pokemon;
 import deroulement.Partie;
-import deroulement.Terrain;
+import carte.Terrain;
 import visuel.Affichage;
 
 public class Joueur {
