@@ -9,9 +9,9 @@ import java.util.Scanner;
 
 public class Plomb extends Pouvoir{
     public Plomb() {
-        super("Plomb", "Le Pokémon choisi un Pokémon adverse.\n " +
-                "Le Pokémon change son affinité pour une affinité avec le plomb.\n " +
-                "Le Plomb est un nouvel élément sur lequel tous les autres éléments ont un avantage.\n", true);
+        super("Plomb", "Le Pokémon choisi un Pokémon adverse. " +
+                "Le Pokémon change son affinité pour une affinité avec le plomb. " +
+                "Le Plomb est un nouvel élément sur lequel tous les autres éléments ont un avantage.", true);
     }
 
     /**

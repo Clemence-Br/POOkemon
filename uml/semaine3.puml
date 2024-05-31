@@ -10,7 +10,7 @@ package creature
         - m_attaque : Integer
         - m_nom : String
         - m_resistance : Integer
-        - {static} m_nomPossible : String[100]
+        - {static} m_nomPossible : String[*]
         - {static} powerList : Pouvoir[*]
 
         - <<Create>> Pokemon(vie: Integer, attaque: Integer, nom: String, type: Type)
@@ -204,7 +204,6 @@ package deroulement
         - getPokemonTerrain(): Pokemon[3]
         - tourJoueur()
         + partieGlobal()
-        - reloadTerrain()
     }
 }
 
@@ -226,6 +225,7 @@ package visuel
         + {static} afficherFinJeu(gagne: Boolean)
         + {static} ligneDeDemarcation()
         + {static} afficherActionPiocher(nom: String, nbCartes: Integer)
+        + {static} reloadTerrain(partie: Partie)
     }
 }
 

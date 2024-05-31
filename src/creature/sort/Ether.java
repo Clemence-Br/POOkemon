@@ -10,8 +10,8 @@ import java.util.Scanner;
 public class Ether extends Pouvoir{
 
     public Ether() {
-        super("Ether", "Le Pokémon choisi un Pokémon de son camp (éventuellement lui-même).\n " +
-                "Le Pokémon change son affinité pour une affinité avec l'Ether.\n " +
+        super("Ether", "Le Pokémon choisi un Pokémon de son camp (éventuellement lui-même). " +
+                "Le Pokémon change son affinité pour une affinité avec l'Ether. " +
                 "L'Éther est un nouvel élément ayant un avantage sur tous les autres.", true);
     }
 
