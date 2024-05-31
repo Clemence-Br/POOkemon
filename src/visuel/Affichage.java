@@ -4,6 +4,8 @@ import carte.Deck;
 import carte.Defausse;
 import carte.Main;
 import creature.Pokemon;
+import creature.Type;
+import deroulement.Partie;
 import deroulement.Terrain;
 
 public class Affichage {
@@ -164,5 +166,19 @@ public class Affichage {
 
     public static void afficherActionPiocher(String nom, int nbCartes){
         System.out.println(nom + " pioche " + nbCartes + " pokémons dans son deck...\n");
+    }
+
+    public static void reloadTerrain(Partie partie){
+        Affichage.afficherTour(partie.getTour(), partie.getJoueurAct().getNom());
+        Affichage.afficherPioche(partie.getBot().getMonDeck());
+        Affichage.afficherDefausse(partie.getBot().getMaDefausse());
+        Affichage.afficherTerrain(partie.getBot().getMonTerrain());
+
+        Affichage.ligneDeDemarcation();
+
+        Affichage.afficherTerrain(partie.getJoueur().getMonTerrain());
+        Affichage.afficherPioche(partie.getJoueur().getMonDeck());
+        Affichage.afficherDefausse(partie.getJoueur().getMaDefausse());
+        Affichage.afficherMain(partie.getJoueur().getMaMain());
     }
 }

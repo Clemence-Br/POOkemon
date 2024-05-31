@@ -16,7 +16,7 @@ public class Pokemon {
     private Pouvoir m_pouvoir;
 
     // Public a des fin de test uniquement | DOIT ETRE MIS PRIVE EN VERSION PRODUCTION
-    public static String[] m_nomPossible = {"Flamouss", "Voltiflame", "Aquavolt", "Feuillume", "Glaciala",
+    public static ArrayList<String> m_nomPossible = new ArrayList<>(Arrays.asList("Flamouss", "Voltiflame", "Aquavolt", "Feuillume", "Glaciala",
             "Terralame", "Pyrosang", "Elecfang", "Rochebrise", "Plantesprit",
             "Pyromagma", "Hydrosaure", "Végéclair", "Psykron", "Rocamax",
             "Nuagel", "Fulguris", "Florarcanin", "Géodraco", "Phytocroc",
@@ -34,7 +34,7 @@ public class Pokemon {
             "Aquadynamique", "Feuilloglace", "Glaceaquatique", "Pyrosismique", "Électrovortex",
             "Plantevague", "Hydrocristal", "Rocaplus", "Voltiglace", "Aquamétéore",
             "Feuillomagnétique", "Glacechoc", "Pyrosubsonique", "Électromagma", "Planteaile",
-            "Hydrofurie", "Rocarafale", "Voltistalactite", "Aqualumière", "Feuillorage"};
+            "Hydrofurie", "Rocarafale", "Voltistalactite", "Aqualumière", "Feuillorage"));
 
     private static ArrayList<Pouvoir> powerList = new ArrayList<>(Arrays.asList(new Ether(), new FerveurGuerriere(), new Kamikaze(), new Peur(), new Plomb(), new Resistance(), new SoinTotal(), new SoinTotal(), new SoinZone()));
 
@@ -95,7 +95,7 @@ public class Pokemon {
         }
         while(attaque % 10 != 0);
 
-        String nom = m_nomPossible[r.nextInt(m_nomPossible.length)];
+        String nom = m_nomPossible.remove(r.nextInt(m_nomPossible.size()));
 
         Type type = Type.values()[new Random().nextInt(4)];
 

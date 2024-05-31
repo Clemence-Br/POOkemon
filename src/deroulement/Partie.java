@@ -30,8 +30,16 @@ public class Partie {
         return m_joueur;
     }
 
-    public Joueur getBot() {
+    public Bot getBot() {
         return m_bot;
+    }
+
+    public Joueur getJoueurAct(){
+        return m_joueurAct;
+    }
+
+    public int getTour(){
+        return m_tour;
     }
 
     private void joueurSuivant(){
@@ -43,7 +51,7 @@ public class Partie {
     }
 
     private void tourJoueur(){
-        reloadTerrain();
+        Affichage.reloadTerrain(this);
         // Pioche
         if(!m_joueurAct.getMonDeck().estVide()){
             m_joueurAct.pioche();
@@ -66,7 +74,7 @@ public class Partie {
 
                     Pokemon pokemon = new Pokemon(m_joueur.getMaMain().getMain().get(choix));
                     m_joueur.posePokemon(i,pokemon);
-                    reloadTerrain();
+                    Affichage.reloadTerrain(this);
                 }
             }
 
@@ -86,7 +94,7 @@ public class Partie {
                             if(pouvoir){
                                 System.out.println(m_joueur.pouvoir(getPokemonTerrain()[i]));
                             }
-                            reloadTerrain();
+                            Affichage.reloadTerrain(this);
                         }
 
                         //Attaque
@@ -115,7 +123,7 @@ public class Partie {
                                 Pokemon otherPoke = m_bot.getMonTerrain().getTerrain()[choixPokemon];
                                 m_joueur.attaque(getPokemonTerrain()[i], otherPoke);
                                 m_bot.getMonTerrain().retirerPokemon(otherPoke, m_bot.getMaDefausse());
-                                reloadTerrain();
+                                Affichage.reloadTerrain(this);
                             }
                         }
                     }
@@ -129,14 +137,14 @@ public class Partie {
                 System.out.println("Veuillez attendre que le bot finisse son action");
             }
             // Place
-            reloadTerrain();
+            Affichage.reloadTerrain(this);
             m_bot.posePokemon();
             try {
                 Thread.sleep(2000);
             } catch (InterruptedException e) {
                 System.out.println("Veuillez attendre que le bot finisse son action");
             }
-            reloadTerrain();
+            Affichage.reloadTerrain(this);
 
             // Attaque
             if(!m_joueur.getMonTerrain().estVide()){
@@ -146,7 +154,7 @@ public class Partie {
                     System.out.println("Veuillez attendre que le bot finisse son action");
                 }
                 Affichage.afficherAttaqueBot(m_bot.attaque(m_joueur.getMonTerrain(), m_joueur.getMaDefausse()));
-                reloadTerrain();
+                Affichage.reloadTerrain(this);
             }
         }
     }
@@ -165,19 +173,5 @@ public class Partie {
         else{
             Affichage.afficherFinJeu(true);
         }
-    }
-
-    private void reloadTerrain(){
-        Affichage.afficherTour(m_tour, m_joueurAct.getNom());
-        Affichage.afficherPioche(m_bot.getMonDeck());
-        Affichage.afficherDefausse(m_bot.getMaDefausse());
-        Affichage.afficherTerrain(m_bot.getMonTerrain());
-
-        Affichage.ligneDeDemarcation();
-
-        Affichage.afficherTerrain(m_joueur.getMonTerrain());
-        Affichage.afficherPioche(m_joueur.getMonDeck());
-        Affichage.afficherDefausse(m_joueur.getMaDefausse());
-        Affichage.afficherMain(m_joueur.getMaMain());
     }
 }
