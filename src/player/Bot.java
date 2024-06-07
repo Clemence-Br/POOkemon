@@ -45,17 +45,20 @@ public class Bot extends Joueur {
         String attaquesBot = "";
         for (Pokemon pokemonBot : super.m_terrain.getTerrain()) {
 
+            if(pokemonBot == null){
+                continue;
+            }
+
             // Stratégie d'utilisation des pouvoirs
             if(new Random().nextInt(2) == 0 && pokemonBot.getPouvoir() != null) {
                 attaquesBot += pokemonBot.utilisePouvoir(this, terrainAdversaire.getJoueur(), true) + "\n";
             }
 
             // Stratégie d'attaque du bot
-            if(pokemonBot == null){
-                continue;
-            }
             ArrayList<Pokemon> pokemonPossible = new ArrayList<>();
             
+
+            // Utilisation de l'affinité
             for (Pokemon pokemonAdversaire : terrainAdversaire.getTerrain()) {
                 if(pokemonAdversaire != null && Type.affinite(pokemonBot.getType(), pokemonAdversaire.getType()) == 2) {
                     pokemonPossible.add(pokemonAdversaire);
@@ -68,6 +71,7 @@ public class Bot extends Joueur {
                 continue;
             }
 
+            // Utilisation des points de vie
             pokemonPossible = pokemonPossible.size() == 0 ? new ArrayList<>(Arrays.asList(terrainAdversaire.getTerrain())) : pokemonPossible;
 
             ArrayList<Pokemon> pokeMinHealth = new ArrayList<>();
@@ -84,6 +88,7 @@ public class Bot extends Joueur {
                 continue;
             }
 
+            // Utilisation du hasard
             Random rnd = new Random();
             int rndNumber = rnd.nextInt(pokeMinHealth.size());
             Pokemon pokeAattaquer = pokeMinHealth.get(rndNumber);

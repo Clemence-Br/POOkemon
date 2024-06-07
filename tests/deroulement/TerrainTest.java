@@ -2,6 +2,7 @@ package deroulement;
 
 import org.junit.jupiter.api.Test;
 
+import carte.Terrain;
 import creature.*;
 
 import static org.junit.Assert.assertThrows;

@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import creature.Pokemon;
 import creature.Type;
 import deroulement.Partie;
-import player.Joueur;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

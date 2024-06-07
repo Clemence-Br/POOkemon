@@ -1,6 +1,5 @@
 package carte;
 
-import carte.Defausse;
 import creature.Pokemon;
 import player.Joueur;
 
@@ -60,7 +59,7 @@ public class Terrain {
     public void retirerPokemon(Pokemon poke, Defausse defausse){
         if(poke.estMort()) {
             for(int i = 0; i < m_terrain.length; i++){
-                if(m_terrain[i] == poke){
+                if(m_terrain[i].equals(poke)){
                     m_terrain[i] = null;
                     defausse.ajoutCarte(poke);
                 }
@@ -80,7 +79,7 @@ public class Terrain {
         {
             throw new IllegalArgumentException("i doit être entre 0 et 2");
         }
-        m_terrain[i] = poke;
+        m_terrain[i] = new Pokemon(poke);
     }
 
     /**

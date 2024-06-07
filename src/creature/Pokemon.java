@@ -280,18 +280,22 @@ public class Pokemon {
             throw new NullPointerException("other doit être non null");
         }
         int dmg = 0;
-        // 0 = resistance
-        if(Type.affinite(m_type,other.m_type) == 0){
-            dmg = m_attaque - 10;
-        }
-
+        
+        // 0 = force
         // 1 = neutre
-        else if(Type.affinite(m_type,other.m_type) == 1){
-            dmg = m_attaque;
-        }
         // 2 = faiblesse
-        else if(Type.affinite(m_type,other.m_type) == 2){
-            dmg = m_attaque + 10;
+        switch (Type.affinite(m_type,other.m_type)) {
+            case 0:
+                dmg = m_attaque - 10;
+                break;
+            case 1:
+                dmg = m_attaque;
+                break;
+            case 2:
+                dmg = m_attaque + 10;
+                break;
+            default:
+                break;
         }
         other.takeDmg(dmg);
         return dmg;
