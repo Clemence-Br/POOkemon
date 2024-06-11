@@ -1,0 +1,285 @@
+@startuml Projet_Pokemon
+left to right direction
+
+package creature
+{
+    class Pokemon
+    {
+        - m_vie : Integer
+        - m_vieMax : Integer
+        - m_attaque : Integer
+        - m_nom : String
+        - m_resistance : Integer
+        - {static} m_nomPossible : String[*]
+        - {static} powerList : Pouvoir[*]
+
+        - <<Create>> Pokemon(vie: Integer, attaque: Integer, nom: String, type: Type)
+        - <<Create>> Pokemon(otherPok: Pokemon)
+        + {static} createRandomPokemon(): Pokemon
+        + getVie(): Integer
+        + getVieMax(): Integer
+        + getAttaque(): Integer
+        + getNom(): String
+        + getType(): Type
+        + getResistance(): Integer
+        + getPouvoir(): Pouvoir
+        + setVie(vie: Integer)
+        + setAttaque(ajout: Integer)
+        + setType(type: Type)
+        + setResistance(ajout: Integer)
+        + utilisePouvoir(joueur: Joueur, joueurAdversaire: Joueur, isBot: Boolean): String
+        + takeDmg(dmg: Integer): Boolean
+        + soin(vie: Integer): Boolean
+        + attaque(other: Pokemon): Integer
+        + estMort(): Boolean
+        + {static} getMinVie(pokemons: Pokemon[*]): Integer
+        + equals(other Object): Boolean
+    }
+
+    enum Type
+    {
+        TERRE
+        EAU
+        FEU
+        AIR
+        ETHER
+        PLOMB
+        + {static} affinite(attType: Type, defType: Type): Integer
+    }
+
+    package sort
+    {
+        abstract class Pouvoir
+        {
+            - m_nom : String
+            - m_description : String
+            - m_unique : Boolean
+
+            + <<Create>> Pouvoir(nom: String, description: String, unique: Boolean)
+            + getNom(): String
+            + getDescription(): String
+            + getUnique(): Boolean
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String
+        }
+
+        class Resistance
+        {
+            + <<Create>> Pouvoir()
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+        }
+
+        class FerveurGuerriere
+        {
+            + <<Create>> Pouvoir()
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+        }
+
+        class Peur
+        {
+            + <<Create>> Pouvoir()
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+        }
+
+        class SoinTotal
+        {
+            + <<Create>> Pouvoir()
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+        }
+
+        class SoinZone
+        {
+            + <<Create>> Pouvoir()
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+        }
+
+        class Kamikaze
+        {
+            + <<Create>> Pouvoir()
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+        }
+
+        class Ether
+        {
+            + <<Create>> Pouvoir()
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+        }
+
+        class Plomb
+        {
+            + <<Create>> Pouvoir()
+            + utiliseJoueur(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+            + utiliseBot(joueur: Joueur, joueurAdversaire: Joueur): String {redifine}
+        }
+    }
+}
+
+package carte
+{
+    class Deck
+    {
+        + <<Create>> Deck(numJoueur: Integer)
+        + getNbCartesDeck(): Integer
+        + estVide(): Boolean
+        + getFirstCarte(): Pokemon
+    }
+
+    class Main
+    {
+        + <<Create>> Main(cartes: Pokemon[5])
+        + getMain(): Pokemon[*]
+        + getNbCartesMain(): Integer
+        + getLeftCard(): Pokemon
+        + addCarte(pokemon: Pokemon)
+        + retirerCarte(poke: Pokemon): Pokemon
+        + estVide(): Boolean
+    }
+
+    class Defausse
+    {
+        + <<Create>> Defausse()
+        + getNbCartesDefausse(): Integer
+        + ajoutCarte(poke: Pokemon)
+    }
+
+    class Terrain
+        {
+            - m_PokeAct: Pokemon[3]
+
+            + <<Create>> Terrain()
+            + getTerrain(): Pokemon[3]
+            + getJoueur(): Joueur
+            + caseLibre(i: Integer): Boolean
+            + retirerPokemon(poke: Pokemon, defausse: Defausse)
+            + placerPokemon(i: Integer, poke: Pokemon)
+            + appartientAuTerrain(poke: Pokemon)
+            + estVide(): Boolean
+        }
+}
+
+package player
+{
+    class Joueur
+    {
+        # m_nom : String
+
+        + <<Create>> Joueur(numJoueur: Integer)
+        + pioche()
+        + posePokemon(indice: Integer, poke: Pokemon)
+        + attaque(monPoke: Pokemon, other: Pokemon)
+        + pouvoir(Pokemon monPoke): String
+        + gameOver(): Boolean
+        + getMonTerrain(): Terrain
+        + getMaMain(): Main
+        + getMonDeck(): Deck
+        + getMaDefausse(): Defausse
+        + getNom(): String
+    }
+
+    class Bot
+    {
+        + <<Create>> Bot()
+        + posePokemon()
+        + attaque(adversaire: Terrain, defausseAdverse: Defausse): String
+    }
+}
+
+package deroulement
+{
+    class Partie
+    {
+        - m_tour: Integer
+
+        + <<Create>> Partie()
+        + getJoueur(): Joueur
+        + getBot(): Joueur
+        - joueurSuivant()
+        - getPokemonTerrain(): Pokemon[3]
+        - tourJoueur()
+        + partieGlobal()
+    }
+}
+
+package visuel
+{
+    class Affichage
+    {
+        + {static} afficherTerrain(terrain: Terrain)
+        - {static} centrerTexte(mot: String): String
+        + {static} afficherTour(numTour: Integer, nom: String)
+        + {static} afficherMain(main: Main)
+        + {static} afficherPioche(deck: Deck)
+        + {static} afficherDefausse(defausse: Defausse)
+        + {static} afficherQuiPoser(main: Main)
+        + {static} afficherSiUtiliserPouvoir(poke: Pokemon)
+        + {static} afficherSiAttaquer(poke: Pokemon)
+        + {static} afficherQuiAttaquer(terrain: Terrain)
+        + {static} afficherAttaqueBot(tab: RecapDegat[*])
+        + {static} afficherFinJeu(gagne: Boolean)
+        + {static} ligneDeDemarcation()
+        + {static} afficherActionPiocher(nom: String, nbCartes: Integer)
+        + {static} reloadTerrain(partie: Partie)
+    }
+}
+
+Ether --|> Pouvoir
+FerveurGuerriere --|> Pouvoir
+Kamikaze --|> Pouvoir
+Peur --|> Pouvoir
+Plomb --|> Pouvoir
+Resistance --|> Pouvoir
+SoinTotal --|> Pouvoir
+SoinZone --|> Pouvoir
+
+Type ..> Type : <<uses>> \t\t
+
+Pokemon ..> Pokemon : <<uses>> \t\t
+Pokemon ..> Type : <<uses>> \t\t
+Pokemon ..> Joueur : <<uses>> \t\t
+Pokemon "*" *---> "1\n-m_type" Type : est de type\t\t >
+Pokemon "*" *---> "1\n-m_Pouvoir" Pouvoir : possède\t\t >
+
+Pouvoir ..> Joueur : <<uses>> \t\t
+
+Deck "*" *---> "*\n-m_deck" Pokemon : a en reserve\t\t >
+
+Main ..> Pokemon : <<uses>> \t\t
+Main "*" *---> "*\n-m_main" Pokemon : a en main\t\t >
+
+Defausse ..> Pokemon : <<uses>> \t\t
+Defausse "*" *---> "*\n-m_defausse" Pokemon : a en defausse\t\t >
+
+Terrain ..> Pokemon : <<uses>> \t\t
+Terrain ..> Defausse : <<uses>> \t\t
+Terrain "*" *---> "1\n -m_appartient" Joueur : appartient à\t\t >
+
+Joueur ..> Pokemon : <<uses>> \t\t
+Joueur "*" *---> "1\n #m_deck" Deck : possede\t\t >
+Joueur "*" *---> "1\n #m_main" Main : possede\t\t >
+Joueur "*" *---> "1\n #m_defausse" Defausse : possede\t\t >
+Joueur "*" *---> "1\n #m_terrain" Terrain : possede\t\t >
+Joueur "*" *---> "1\n #m_appartient" Partie : appartient à\t\t >
+
+Bot ..> Defausse : <<uses>> \t\t
+Bot ..> Terrain : <<uses>> \t\t
+Bot -up-|> Joueur
+
+Partie ..> Affichage : <<uses>> \t\t
+Partie "*" *---> "1\n -m_joueur" Joueur : possede\t\t >
+Partie "*" *---> "1\n -m_joueurAct" Joueur : possede\t\t >
+Partie "*" *---> "1\n -m_bot" Bot : possede\t\t >
+
+Affichage ..> Main : <<uses>> \t\t
+Affichage ..> Deck : <<uses>> \t\t
+Affichage ..> Defausse : <<uses>> \t\t
+Affichage ..> Pokemon : <<uses>> \t\t
+Affichage ..> Terrain : <<uses>> \t\t
+
+@enduml
